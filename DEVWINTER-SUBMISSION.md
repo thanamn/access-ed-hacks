@@ -5,7 +5,7 @@ The human submitter performs the account actions; everything else is ready to pa
 Devpost project can be submitted to both this event and AccessED Hacks — both packs disclose the
 dual entry. For the AccessED Hacks version see [`SUBMISSION.md`](SUBMISSION.md).
 
-## 0. Rules Card (checked 2026-12-20 ~23:50 ICT)
+## 0. Rules Card (checked 2026-12-20 ~22:40 ICT)
 
 - **Event:** [Dev Winter of Creativity](https://devwoc.devpost.com/) — “A Global Multidisciplinary
   Innovation Hackathon” by Hackspire AI; any of 12 domains.
