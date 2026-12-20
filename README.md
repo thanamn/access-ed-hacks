@@ -12,9 +12,9 @@ account, no battery and no internet — only paper.
 - **2 min 11 s walkthrough (silent, captioned):** [`demo/paperback-walkthrough.mp4`](demo/paperback-walkthrough.mp4) · [transcript](demo/transcript.md)
 - **Research notes & evidence base:** [`RESEARCH.md`](RESEARCH.md)
 - **Printable sample sheet (1-page A4 PDF):** [`assets/paperback-sample.pdf`](assets/paperback-sample.pdf)
-- **Entered in:** AccessED Hacks 2026 and Dev Winter of Creativity 2026 — both close 2026-12-20 22:00 UTC (2026-12-21 05:00 ICT)
+- **Entered in:** AccessED Hacks 2026 — live schedule deadline 2026-12-20 22:00 UTC (2026-12-21 05:00 ICT)
 - **Source:** <https://github.com/thanamn/access-ed-hacks>
-- **Submission packs:** [`SUBMISSION.md`](SUBMISSION.md) (AccessED Hacks) · [`DEVWINTER-SUBMISSION.md`](DEVWINTER-SUBMISSION.md) (Dev Winter of Creativity)
+- **Submission pack:** [`SUBMISSION.md`](SUBMISSION.md)
 
 ![PaperBack landing page](screenshots/01-hero-1440.png)
 
@@ -48,8 +48,7 @@ reading and learning research, and the site is built to show its work:
 **Who it is for:** teachers, tutors, and community-learning facilitators working with learners
 who share limited devices or have little or no home internet. Content is subject-agnostic; three
 ready-made mini-lessons are included (media literacy, the water cycle, fixed vs. growth mindset),
-and it fits the AccessED Hacks **Connect** and **Afford** theme doors and the Dev Winter
-**Education & Learning Innovation** domain.
+and it fits the AccessED Hacks **Connect** and **Afford** theme doors.
 
 ## What one sheet contains
 
@@ -320,13 +319,11 @@ should fold one sheet and confirm page order before a class set is made.
   model. That is the point of the project.
 - **Walkthrough:** the 2:11 captioned recording was captured and encoded with Playwright and
   ffmpeg; all narration is in the on-screen captions and in [`demo/transcript.md`](demo/transcript.md).
-- **Event windows & dual entry:** all PaperBack app code, copy, tests, and documentation were
-  created on **20 December 2026** (UTC). That is inside the live AccessED Hacks schedule (rules
-  text still shows an older October–November window, but the live schedule gives 20 December
-  2026, 22:00 UTC) and inside the **Dev Winter of Creativity** submission window (2 December
-  9:45 AM EST → 20 December 5:00 PM EST). The same original project is entered in both events;
-  neither event's rules prohibit parallel entry, and it was built from scratch today. Both packs
-  disclose the dual entry.
+- **Event window:** all PaperBack app code, copy, tests, and documentation were created on
+  **20 December 2026** (UTC), inside the live AccessED Hacks schedule. The event’s Rules/Overview
+  text still shows an older October–November window, but the live Schedule gives 20 December 2026,
+  22:00 UTC; this entry follows the live schedule. No pre-existing app code, template, or theme was
+  used.
 - **Pre-existing and third-party work:** only the fonts (SIL OFL) and dev tools listed in
   [CREDITS.md](CREDITS.md). The sample lessons are original, synthetic, and CC BY 4.0.
 
@@ -353,7 +350,6 @@ tests/
   record-demo.mjs        records the captioned walkthrough from the real app
 RESEARCH.md              annotated evidence base, design mapping, checkup spec, evaluation plan, references
 SUBMISSION.md            AccessED Hacks pack: Devpost copy, transcript, artifact checklist, audit
-DEVWINTER-SUBMISSION.md  Dev Winter of Creativity pack: Rules Card, tailored copy, certificate checklist
 CREDITS.md               third-party credits and licenses
 LICENSE                  MIT (code); fonts OFL; sample lessons CC BY 4.0
 ```

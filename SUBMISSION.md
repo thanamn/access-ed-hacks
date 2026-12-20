@@ -1,9 +1,7 @@
 # PaperBack — Devpost submission pack (AccessED Hacks)
 
-Everything below is ready to paste for **AccessED Hacks**. For **Dev Winter of Creativity 2026**
-see [`DEVWINTER-SUBMISSION.md`](DEVWINTER-SUBMISSION.md); the same Devpost project can be submitted
-to both events (both packs disclose the dual entry). Only the human submitter can perform account
-actions — those are listed in §7.
+Everything below is ready to paste for **AccessED Hacks**. Only the human submitter can perform
+account actions — those are listed in §7.
 
 ## 1. Snapshot
 
@@ -21,7 +19,7 @@ actions — those are listed in §7.
 | Built with AI help? | Yes — AI coding agent (OpenCode); **zero AI at runtime** (full disclosure in §2). |
 | Theme doors | **Connect** (offline / low-bandwidth / shared devices) + **Afford** (reusable, low-cost materials) |
 | Team | Solo — Devpost account `thanamn` (confirm display name on the form) |
-| Event | AccessED Hacks (Devpost) — live schedule deadline **2026-12-20 22:00 UTC = 2026-12-21 05:00 ICT**; also entered in Dev Winter of Creativity 2026 (same deadline) |
+| Event | AccessED Hacks (Devpost) — live schedule deadline **2026-12-20 22:00 UTC = 2026-12-21 05:00 ICT** |
 | Everything new today | All code, copy, tests, research notes, sample lessons, walkthrough and screenshots were created on 20 Dec 2026 (UTC) |
 
 ## 2. Copy-paste: “About the project” (Devpost story)
@@ -250,7 +248,7 @@ locally; after load, the site makes zero third-party requests.
   → http://127.0.0.1:4173/, `npm test`. No build step, no keys, no data.
 - **No login or test account is required.**
 
-### AI disclosure, credits, prior work & dual entry
+### AI disclosure, credits, prior work & event window
 
 - **AI assistance:** built with an AI coding agent (OpenCode) from the human submitter’s direction.
   The agent researched the event rules and papers, proposed and critiqued ideas, wrote the app
@@ -259,13 +257,10 @@ locally; after load, the site makes zero third-party requests.
   brighter redesign and the deeper research-backed build, and reviewed the work.
 - **At runtime the app uses zero AI:** no model, no API calls, no API keys, no backend. The checkup
   is plain arithmetic and string matching.
-- **Event-window contribution & dual entry:** all PaperBack code, copy, tests, and documentation
-  were created on **20 December 2026 (UTC)** for this event. No pre-existing app code, template, or
-  theme was used. Note: the event’s Rules/Overview text still shows an Oct 17–Nov 20 window, while
-  the live Schedule tab gives 20 December 2026, 22:00 UTC; this entry follows the live schedule.
-  The same original project is also entered in **Dev Winter of Creativity 2026** (submission
-  window 2–20 December 2026, same 22:00 UTC deadline); neither event’s rules prohibit parallel
-  entry, and both submissions disclose it.
+- **Event-window contribution:** all PaperBack code, copy, tests, and documentation were created
+  on **20 December 2026 (UTC)**. No pre-existing app code, template, or theme was used. Note: the
+  event’s Rules/Overview text still shows an Oct 17–Nov 20 window, while the live Schedule tab
+  gives 20 December 2026, 22:00 UTC; this entry follows the live schedule.
 - **Third-party work:** only bundled fonts (Atkinson Hyperlegible Next, Instrument Serif, DM Mono —
   all SIL OFL 1.1), dev tools (Playwright Apache-2.0, axe-core MPL-2.0), and the public-domain
   single-sheet zine folding method (see `CREDITS.md`). Research papers are cited, not reproduced.
@@ -343,7 +338,7 @@ locally; after load, the site makes zero third-party requests.
 | Screenshots for Devpost gallery | **Done** | `screenshots/01`–`10` (recommended order below) |
 | Credits & licenses | **Done** | `CREDITS.md`, `LICENSE`, `assets/fonts/OFL-*.txt` |
 | Walkthrough video (optional, encouraged) | **Done — 2:11, silent, captioned** | `demo/paperback-walkthrough.mp4`, `demo/transcript.md`; links in §4 |
-| AI-assistance & dual-entry disclosure | **Done** | README, this pack, `DEVWINTER-SUBMISSION.md` |
+| AI-assistance & event-window disclosure | **Done** | README, `CREDITS.md`, this pack |
 | Join AccessED Hacks on Devpost | **Human step** | https://accessed-hacks.devpost.com/ |
 | Eligibility confirmation (student at recognized institution + above legal age of majority) | **Human step** | Rules page |
 | Devpost project created + fields pasted + submitted | **Human step** | Must be done by the account holder before the deadline |
@@ -374,29 +369,23 @@ Rubric: each criterion 1–5, equal weight; tie-break goes to Barrier Removed, t
 ## 7. Handoff: what only the submitter can do
 
 The workspace rules, Devpost, and this pack’s own audit rules require the account holder to
-perform account actions. Do these in order (estimated 20–30 minutes for both hackathons):
+perform account actions. Do these in order (estimated 15–20 minutes):
 
 1. **Confirm eligibility** on the [rules page](https://accessed-hacks.devpost.com/rules): you must
    be a student at a recognised educational institution and above the legal age of majority in
    your country, and not in an excluded jurisdiction.
-2. **Join both hackathons** on Devpost. Two registration tabs are open in Chrome:
-   - AccessED Hacks: “Join hackathon” at https://accessed-hacks.devpost.com/register?flow%5Bdata%5D%5Bchallenge_id%5D=31795&flow%5Bname%5D=register_for_challenge
-   - Dev Winter of Creativity: https://devwoc.devpost.com/register?flow%5Bdata%5D%5Bchallenge_id%5D=32134&flow%5Bname%5D=register_for_challenge
-   (Both registration pages ask “Who told you about …?” — answer honestly.)
-3. **Create the Devpost project once and submit it to both hackathons.** Title **PaperBack**, the
-   pitch from §1, the story from §2 (or the Dev Winter version), the `Built with` tags, and the
-   links in §1. Upload screenshots from `screenshots/` (order in §5). Add the walkthrough link under
-   “Try it out”; if the dedicated video field accepts a URL, use
+2. **Join AccessED Hacks** on Devpost: the “Join hackathon” registration tab is open in Chrome
+   (https://accessed-hacks.devpost.com/register?flow%5Bdata%5D%5Bchallenge_id%5D=31795&flow%5Bname%5D=register_for_challenge).
+   It asks “Who told you about AccessED Hacks?” — answer honestly.
+3. **Create the Devpost project:** title **PaperBack**, the pitch from §1, the story from §2, the
+   `Built with` tags, and the links in §1. Upload screenshots from `screenshots/` (order in §5).
+   Add the walkthrough link under “Try it out”; if the dedicated video field accepts a URL, use
    `https://thanamn.github.io/access-ed-hacks/demo/paperback-walkthrough.mp4`, otherwise leave it
    blank or upload the MP4 to YouTube as unlisted.
 4. **Team:** solo (`thanamn`); add teammates only if they genuinely contributed.
-5. **Submit to both hackathons** from the project’s manage page, preview, and save the
+5. **Submit to AccessED Hacks** from the project’s manage page, preview, and save the
    confirmation (screenshot/email). Do not submit after **2026-12-20 22:00 UTC / 2026-12-21 05:00
    ICT**.
-6. **Dev Winter certificate:** the Participation Certificate is issued to every eligible
-   participant who registers *and* completes a submission to Dev Winter of Creativity — steps 2
-   and 5 are what qualify. Keep the confirmation; certificates are sent after organizer
-   verification (results Dec 30).
 
 ### Verified commands and results (20 Dec 2026, ICT)
 

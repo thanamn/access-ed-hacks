@@ -1,8 +1,8 @@
 # Credits
 
-PaperBack was made for **AccessED Hacks 2026** and **Dev Winter of Creativity 2026** by the
-submitter (`thanamn`) working with an AI coding assistant (OpenCode), on 20 December 2026.
-See the AI disclosure in [README.md](README.md) and the submission packs.
+PaperBack was made for **AccessED Hacks 2026** by the submitter (`thanamn`) working with an AI
+coding assistant (OpenCode), on 20 December 2026. See the AI disclosure in
+[README.md](README.md) and [`SUBMISSION.md`](SUBMISSION.md).
 
 ## Original work
 
