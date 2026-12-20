@@ -1,4 +1,4 @@
-/* Records the silent, captioned 1:47 walkthrough from the real app.
+/* Records the silent, captioned 1:48 walkthrough from the real app.
    Run: npm run record   (starts a local server if :4173 is not up; needs Chrome + `npx playwright install ffmpeg`)
    Output: a raw .webm in the OS temp dir (paperback-demo/raw.webm); the trimmed, H.264-encoded
    demo/paperback-walkthrough.mp4 is produced from it with ffmpeg (system ffmpeg, libx264):
@@ -40,7 +40,7 @@ const printShot = fs.readFileSync(path.join(root, 'screenshots', '04-print-sheet
 
 /* ---------- helpers ---------- */
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const created = Date.now();
+let created = 0; // set right after the page is created — Playwright starts recording at page creation
 let t0 = 0;
 const timeline = [];
 function mark(label, caption) {
@@ -56,6 +56,7 @@ const context = await browser.newContext({
   recordVideo: { dir: tmp, size: { width: 1280, height: 720 } }
 });
 const page = await context.newPage();
+created = Date.now();
 const video = page.video();
 await page.goto(base, { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
@@ -63,29 +64,31 @@ await sleep(300);
 
 const DEMO_CSS = `
   #demo-caption { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483646; height: 94px; box-sizing: border-box;
-    background: #1d1a16; color: #f3ecdf; padding: 14px 26px 14px 24px; display: flex; align-items: center; gap: 16px;
+    background: #1E2547; color: #FFF3D6; padding: 14px 26px 14px 24px; display: flex; align-items: center; gap: 16px;
     font-family: "Atkinson Hyperlegible Next", "Segoe UI", sans-serif; font-size: 21px; line-height: 1.28;
-    border-top: 3px solid #e45b2d; pointer-events: none; }
-  #demo-caption .demo-num { flex: none; font-family: "DM Mono", monospace; font-size: 11px; letter-spacing: .1em; color: #1d1a16;
-    background: #e45b2d; padding: 5px 8px; border-radius: 3px; font-weight: 600; text-transform: uppercase; white-space: nowrap; min-width: 54px; text-align: center; }
+    border-top: 3px solid #F0522B; pointer-events: none; }
+  #demo-caption .demo-num { flex: none; font-family: "DM Mono", monospace; font-size: 11px; letter-spacing: .1em; color: #1E2547;
+    background: #FFD24C; padding: 5px 8px; border-radius: 3px; font-weight: 600; text-transform: uppercase; white-space: nowrap; min-width: 54px; text-align: center; }
   #demo-caption .demo-text { font-weight: 700; text-wrap: balance; }
-  #demo-caption .demo-sub { display: block; font-weight: 400; font-size: 14.5px; color: #cdbfae; margin-top: 3px; }
+  #demo-caption .demo-sub { display: block; font-weight: 400; font-size: 14.5px; color: #D3CEE4; margin-top: 3px; }
   #demo-cursor { position: fixed; z-index: 2147483647; left: -100px; top: -100px; width: 22px; height: 22px; margin: -11px 0 0 -11px;
-    border-radius: 50%; background: rgba(228, 91, 45, .38); border: 2.5px solid #b33d17; box-shadow: 0 0 0 3px rgba(255, 255, 255, .6);
+    border-radius: 50%; background: rgba(240, 82, 43, .38); border: 2.5px solid #D94315; box-shadow: 0 0 0 3px rgba(255, 255, 255, .72);
     pointer-events: none; opacity: 0; transition: left .55s cubic-bezier(.3, .7, .3, 1), top .55s cubic-bezier(.3, .7, .3, 1), opacity .3s; }
   #demo-print { position: fixed; inset: 0 0 94px 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-    background-color: #2a241e; background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px); background-size: 7px 7px; }
+    background-color: #1E2547; background-image: radial-gradient(rgba(255, 243, 214, .1) 1px, transparent 1px); background-size: 7px 7px; }
   #demo-print .demo-print-label { font-family: "DM Mono", monospace; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase;
-    color: #f3ecdf; background: rgba(29, 26, 22, .9); padding: 6px 12px; border: 1px solid rgba(243, 236, 223, .4); }
+    color: #FFF3D6; background: rgba(20, 24, 46, .92); padding: 6px 12px; border: 1px solid rgba(255, 243, 214, .45); border-radius: 4px; }
   #demo-print img { width: min(800px, 80vw); height: auto; display: block; box-shadow: 12px 14px 0 rgba(0, 0, 0, .38); border: 1px solid rgba(0, 0, 0, .45); }
-  #demo-end { position: fixed; inset: 0; z-index: 2147483650; background: #1d1a16; color: #f3ecdf; display: flex; flex-direction: column;
+  #demo-end { position: fixed; inset: 0; z-index: 2147483650; background-color: #1E2547;
+    background-image: radial-gradient(rgba(255, 243, 214, .1) 1.2px, transparent 1.4px), radial-gradient(circle at 82% 18%, rgba(20, 184, 166, .22) 0, rgba(20, 184, 166, 0) 22rem), radial-gradient(circle at 14% 84%, rgba(255, 210, 76, .16) 0, rgba(255, 210, 76, 0) 20rem);
+    background-size: 13px 13px, auto, auto; color: #FFF3D6; display: flex; flex-direction: column;
     align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 36px; }
-  #demo-end .demo-end-kicker { font-family: "DM Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #e45b2d; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-  #demo-end .demo-end-kicker::before { content: ""; width: 10px; height: 10px; background: #e45b2d; transform: rotate(45deg); display: inline-block; }
+  #demo-end .demo-end-kicker { font-family: "DM Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #FFD24C; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  #demo-end .demo-end-kicker::before { content: ""; width: 10px; height: 10px; background: #F0522B; border: 1.5px solid #FFF3D6; transform: rotate(-8deg); display: inline-block; }
   #demo-end .demo-end-title { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 96px; line-height: .95; letter-spacing: -.02em; margin: 0; }
-  #demo-end .demo-end-title em { color: #e45b2d; font-style: italic; }
-  #demo-end .demo-end-url { font-family: "DM Mono", monospace; font-size: 16px; letter-spacing: .02em; border: 1.5px solid #f3ecdf; padding: 10px 18px; border-radius: 4px; margin-top: 22px; color: #fff; }
-  #demo-end .demo-end-foot { font-family: "Atkinson Hyperlegible Next", sans-serif; font-size: 15px; color: #cbbfaa; margin-top: 10px; }
+  #demo-end .demo-end-title em { color: #FFD24C; font-style: italic; }
+  #demo-end .demo-end-url { font-family: "DM Mono", monospace; font-size: 16px; letter-spacing: .02em; border: 1.5px solid #FFF3D6; padding: 10px 18px; border-radius: 8px; margin-top: 22px; color: #fff; background: rgba(255, 210, 76, .08); }
+  #demo-end .demo-end-foot { font-family: "Atkinson Hyperlegible Next", sans-serif; font-size: 15px; color: #CFC9E0; margin-top: 10px; }
 `;
 
 async function setupChrome() {

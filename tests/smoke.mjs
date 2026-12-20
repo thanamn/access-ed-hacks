@@ -342,7 +342,7 @@ const offlineCtx = await browser.newContext({ viewport: { width: 1280, height: 9
       const reqs = await cache.keys();
       return { names, urls: reqs.map((r) => new URL(r.url).pathname) };
     });
-    assert.ok(keys.names.includes('paperback-v2'), JSON.stringify(keys.names));
+    assert.ok(keys.names.includes('paperback-v3'), JSON.stringify(keys.names));
     for (const need of ['/index.html', '/styles.css', '/app.js', '/assets/paperback-sample.pdf', '/assets/fonts/instrument-serif-latin.woff2']) {
       assert.ok(keys.urls.some((u) => u.endsWith(need)), `cache missing ${need}: ${keys.urls.join(', ')}`);
     }

@@ -8,7 +8,7 @@ short lesson (80–160 words); PaperBack turns it into a complete 8-page mini-zi
 internet — only paper.
 
 - **Live demo:** <https://thanamn.github.io/access-ed-hacks/>
-- **1 min 47 s walkthrough (silent, captioned):** [`demo/paperback-walkthrough.mp4`](demo/paperback-walkthrough.mp4) · [transcript](demo/transcript.md)
+- **1 min 48 s walkthrough (silent, captioned):** [`demo/paperback-walkthrough.mp4`](demo/paperback-walkthrough.mp4) · [transcript](demo/transcript.md)
 - **Printable sample sheet (1-page A4 PDF):** [`assets/paperback-sample.pdf`](assets/paperback-sample.pdf)
 - **Built for:** AccessED Hacks 2026 (live schedule deadline: 2026-12-20 22:00 UTC)
 - **Source:** <https://github.com/thanamn/access-ed-hacks>
@@ -63,7 +63,7 @@ sample lesson is synthetic and written for this project; no student data is used
 ![Fold guide and printed sheet](screenshots/05-fold-guide.png)
 
 1. Print **one side, landscape, at 100% / Actual size**, A4 or Letter, margins **None**. Turn on
-   *Background graphics* for the orange ink; black-and-white works too.
+   *Background graphics* for the yellow badge and orange cut line; black-and-white works too.
 2. Fold the long edges together, crease, and open flat.
 3. Fold short-edge to short-edge, then in half again, then open flat — eight panels.
 4. Fold the long way again and cut only along the orange dashed line through the **two centre
@@ -116,7 +116,7 @@ npm run record       # re-records the walkthrough (needs Playwright's ffmpeg + f
 ```
 
 - **Walkthrough:** [`demo/paperback-walkthrough.mp4`](demo/paperback-walkthrough.mp4) is a 1 min
-  47 s, 1280 × 720, H.264 screen recording with all narration burned in as captions (no audio
+  48 s, 1280 × 720, H.264 screen recording with all narration burned in as captions (no audio
   track). It records the real app; the caption strip, cursor highlight, printed-sheet frame and
   end card are overlays added in the recording context by
   [`tests/record-demo.mjs`](tests/record-demo.mjs). The full narration is in
@@ -205,15 +205,22 @@ should fold one sheet and confirm page order before a class set is made.
 ## How this was built, and AI disclosure
 
 - **Human direction:** the submitter chose the AccessED Hacks event, supplied the workspace rules
-  and requirement to subvert typical AI hackathon ideas, authorised browser-based research, and
-  reviewed the result.
+  and the requirement to subvert typical AI hackathon ideas, authorised browser-based research,
+  asked for a livelier, more cheerful visual direction and brighter palette, and reviewed the
+  result.
+- **Design:** a sunny zine-club palette — butter-paper cream `#FFF3D6`, navy ink `#1E2547`,
+  marigold `#FFD24C`, tangerine `#F0522B`, lagoon teal `#0B6E66` and mint tints — with hard offset
+  shadows, a highlighter swipe on “Eight pages.”, a spinning paper sun, sticker badges, a
+  marigold fold-poster band and a mint “honest edges” band. Text/accent pairs are chosen for
+  WCAG AA contrast and verified by axe-core; the printed pages stay ink-light (black text, one
+  yellow badge, a thin marigold cover strip and the orange cut line).
 - **AI assistance:** PaperBack was built with an **AI coding agent (OpenCode)**. The agent
   researched the event rules, proposed and critiqued directions, chose the PaperBack concept,
   wrote the first and final drafts of the HTML/CSS/JS, tests, copy, docs, and ran the
   verification commands. Every claim in this README comes from those local runs and files.
 - **AI at runtime:** **none.** The deployed site makes zero AI calls, has no model, no API keys,
   no backend, and no third-party requests. That is the point of the project.
-- **Walkthrough:** the 1:47 captioned recording was captured and encoded with Playwright and
+- **Walkthrough:** the 1:48 captioned recording was captured and encoded with Playwright and
   ffmpeg; all narration is in the on-screen captions and in [`demo/transcript.md`](demo/transcript.md).
 - **Event window:** all PaperBack app code, copy, tests, and documentation were created on
   **20 December 2026** (UTC), inside the live Devpost schedule window. No pre-existing PaperBack
@@ -227,7 +234,7 @@ should fold one sheet and confirm page order before a class set is made.
 
 ```text
 index.html               single-page site + maker + fold guide + print source
-styles.css               editorial print/riso styling, sheet imposition, @media print rules
+styles.css               sunny zine-club theme (butter, marigold, tangerine, teal, navy), sheet imposition, @media print rules
 app.js                   maker logic: chunking, check drafting, fit engine, tabs, storage
 sw.js                    optional offline cache (app shell, fonts, sample PDF)
 manifest.webmanifest     PWA metadata

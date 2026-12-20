@@ -5,7 +5,7 @@ AI coding assistant (OpenCode). See the AI disclosure section in [README.md](REA
 
 ## Original work
 
-- Concept, editorial/print design, HTML/CSS/JS, copy, tests and screenshots were created on
+- Concept, bright zine-club visual design, HTML/CSS/JS, copy, tests and screenshots were created on
   20 December 2026 for this project. No pre-existing app code, template or theme was used.
 - The sample lesson **“Check Before You Share”** was written for this project and is released
   under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -50,7 +50,7 @@ dependencies and zero third-party requests.
 
 ## Walkthrough video
 
-The 1 min 47 s walkthrough in `demo/` is a screen recording of the real local app, captured with
+The 1 min 48 s walkthrough in `demo/` is a screen recording of the real local app, captured with
 Playwright and encoded with FFmpeg. All narration is original text shown as on-screen captions
 (transcript in `demo/transcript.md`). The caption strip, cursor highlight, printed-sheet frame
 and end card are presentation overlays created for the recording. No stock footage, music, or

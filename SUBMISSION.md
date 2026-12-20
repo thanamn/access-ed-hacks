@@ -12,7 +12,7 @@ bottom as handoff steps.
 | One-liner | One sheet. Eight pages. Zero Wi-Fi. |
 | Elevator pitch (252 chars) | PaperBack turns an 80–160 word lesson into an 8-page pocket zine on one sheet of paper. One fold, one cut, zero glue — and zero Wi-Fi, accounts, or batteries for learners. Teachers paste, print, fold; learners read, check themselves, and teach it back. |
 | Live demo | https://thanamn.github.io/access-ed-hacks/ |
-| Walkthrough video (1:47, silent, captioned) | https://thanamn.github.io/access-ed-hacks/demo/paperback-walkthrough.mp4 · repo page with inline player: https://github.com/thanamn/access-ed-hacks/blob/main/demo/paperback-walkthrough.mp4 |
+| Walkthrough video (1:48, silent, captioned) | https://thanamn.github.io/access-ed-hacks/demo/paperback-walkthrough.mp4 · repo page with inline player: https://github.com/thanamn/access-ed-hacks/blob/main/demo/paperback-walkthrough.mp4 |
 | Walkthrough transcript | https://github.com/thanamn/access-ed-hacks/blob/main/demo/transcript.md |
 | Sample printed sheet (A4 PDF, 1 page) | https://thanamn.github.io/access-ed-hacks/assets/paperback-sample.pdf |
 | Source code (public) | https://github.com/thanamn/access-ed-hacks |
@@ -93,6 +93,11 @@ PaperBack is plain static HTML, CSS, and vanilla JavaScript with **no framework,
 backend, and no runtime dependencies**. All three font families and the sample PDF are bundled
 locally; after load, the site makes zero third-party requests.
 
+- **Look & feel:** a sunny zine-club visual system — butter-paper cream, navy ink, marigold,
+  tangerine and lagoon teal; hard offset shadows, a highlighter swipe on the hero, a spinning
+  paper sun, sticker badges, a mint check-questions panel, a marigold fold-poster band, and a
+  mint “honest edges” band. Printed pages stay ink-light: black text, one yellow badge, a thin
+  marigold cover strip and the orange cut line.
 - **Imposition:** a 4 × 2 CSS grid sized in real `mm`/`in` units lays out pages in fold order
   `5 4 3 2` (top row rotated 180°) over `6 7 8 1`. A second hidden copy is the print source, driven
   by `@page` + `@media print` so the browser prints only the sheet.
@@ -140,9 +145,9 @@ locally; after load, the site makes zero third-party requests.
   auto-drafting, tabs, A4/Letter print CSS, **exactly one page** for A4 and Letter PDFs, offline
   reload, persistence, 360 px mobile, and keyboard flow.
 - **axe-core: 0 violations** on the desktop maker, with the reading-order tab open, and at 360 px.
-- A zine that is genuinely designed: real editorial typography, a 96-word sample lesson on
-  checking a claim before sharing it, and Atkinson Hyperlegible Next (Braille Institute) for the
-  lesson text.
+- A zine that is genuinely designed: real editorial typography in a sunny butter / marigold /
+  tangerine / teal zine-club palette, a 96-word sample lesson on checking a claim before sharing
+  it, and Atkinson Hyperlegible Next (Braille Institute) for the lesson text.
 - A clean subversion of the expected AI hackathon entry: the AI happened at build time, and the
   learner gets paper.
 
@@ -178,7 +183,7 @@ locally; after load, the site makes zero third-party requests.
 - **Live demo:** https://thanamn.github.io/access-ed-hacks/ — the sample lesson is loaded; edit
   anything and the sheet updates. Click **Print / Save PDF** to get your sheet (A4 or Letter),
   landscape, 100% / Actual size, margins **None**, background graphics on.
-- **Walkthrough video (1:47, silent, captions on screen):**
+- **Walkthrough video (1:48, silent, captions on screen):**
   https://thanamn.github.io/access-ed-hacks/demo/paperback-walkthrough.mp4 — also on the repo
   page with an inline player:
   https://github.com/thanamn/access-ed-hacks/blob/main/demo/paperback-walkthrough.mp4
@@ -232,19 +237,19 @@ locally; after load, the site makes zero third-party requests.
 > PDFs are exactly one page, axe-core reports 0 violations, and the maker reloads offline. Not yet
 > tested with a class; next step is a physical fold check and a small learner trial.
 
-## 4. Recorded walkthrough (1:47, silent, captioned)
+## 4. Recorded walkthrough (1:48, silent, captioned)
 
 - **File:** [`demo/paperback-walkthrough.mp4`](demo/paperback-walkthrough.mp4) — 1280 × 720, H.264,
-  1 min 47 s, no audio track; every word of narration is burned in as an on-screen caption.
+  1 min 48 s, no audio track; every word of narration is burned in as an on-screen caption.
 - **Links:** <https://thanamn.github.io/access-ed-hacks/demo/paperback-walkthrough.mp4> (direct
   MP4) and <https://github.com/thanamn/access-ed-hacks/blob/main/demo/paperback-walkthrough.mp4>
   (repo page with inline player).
 - **Transcript + shot list:** [`demo/transcript.md`](demo/transcript.md).
 - **What it shows:** 0:00 hero hook → 0:07 online-vs-paper contrast → 0:15 maker overview → 0:23
-  *Start blank*, typing “The Water Cycle” and watching the checks auto-draft → 0:39 *Load sample*
-  → 0:46 *Read pages 1–8* through the zine → 1:02 the app's actual one-page A4 print output →
-  1:09 the fold guide → 1:22 service-worker offline reload with live editing → 1:27 honest
-  limits → 1:41 end card with the live URL.
+  *Start blank*, typing “The Water Cycle” and watching the checks auto-draft → 0:40 *Load sample*
+  → 0:46 *Read pages 1–8* through the zine → 1:03 the app's actual one-page A4 print output →
+  1:10 the fold guide → 1:22 service-worker offline reload with live editing → 1:28 honest
+  limits → 1:42 end card with the live URL.
 - **How it was produced:** Playwright recorded the real local build of the deployed app
   (`tests/record-demo.mjs`); the caption strip, cursor highlight, printed-sheet frame and end
   card are overlays injected only for recording; ffmpeg trimmed the lead-in and encoded H.264.
@@ -267,7 +272,7 @@ locally; after load, the site makes zero third-party requests.
 | Offline reload check | **Done** | inside `tests/smoke.mjs` |
 | Screenshots for Devpost gallery | **Done** | `screenshots/01`–`09` (recommended order below) |
 | Credits & licenses | **Done** | `CREDITS.md`, `LICENSE`, `assets/fonts/OFL-*.txt` |
-| Walkthrough video (optional, encouraged) | **Done — 1:47, silent, captioned** | `demo/paperback-walkthrough.mp4`, `demo/transcript.md`; links in section 4 |
+| Walkthrough video (optional, encouraged) | **Done — 1:48, silent, captioned** | `demo/paperback-walkthrough.mp4`, `demo/transcript.md`; links in section 4 |
 | AI-assistance & event-window disclosure | **Done** | README + `SUBMISSION.md` + section 2 above |
 | Join AccessED Hacks on Devpost | **Human step** | https://accessed-hacks.devpost.com/ |
 | Eligibility confirmation (student at recognized institution + above legal age of majority) | **Human step** | Rules page |
@@ -286,7 +291,7 @@ Rubric: each criterion 1–5, equal weight; tie-break goes to Barrier Removed, t
 | **Barrier Removed** | Strong: specific obstacle (learner device/data/account/power) and a credible swap; one concrete before/after; real classroom constraints (A4/Letter, B&W safe, 80–160 words, one copy per learner). | Contrast band, page 2 “before/after” above, PDF 1-page tests, limitations. | Judge may ask how a learner with no access to a printer gets the zine — answer: the teacher/site prints a class set on an existing school copier. |
 | **Learning Value** | Good: concrete learning tasks on every page — think-first hook, two reads, two retrieval checks, teach-back, answer key. No unsupported learning-gain claims. | Zine pages 2–8, sample 96-word lesson, sample PDF, README table. | Checks are auto-drafted by simple rules, not comprehension coaching; we say so and teachers can edit them. Not yet trialed with learners. |
 | **Inclusive Experience** | Good: keyboard/axe-clean maker, ARIA tabs, skip link, visible focus, low-bandwidth/offline, Atkinson Hyperlegible Next, 360 px/zoom checks; honest that paper is not screen-reader-first. | axe-core 0 violations, keyboard/mobile/offline tests, reading-order tab. | We tested with automated tools and browser emulation, not with disabled users or a low-vision reviewer. |
-| **Working Prototype & Explanation** | Strong: live working app, one-step demo, 1:47 captioned walkthrough with transcript, verified one-page PDFs for A4 + Letter, repeatable test suite, clear setup, credits, AI disclosure, limitations. | Live URL, walkthrough video, repo, 26/26 tests, screenshots. | The walkthrough is silent (captions only) and is hosted in the repo/Pages rather than YouTube; a judge who only opens Devpost's video field should still find it under “Try it out”. |
+| **Working Prototype & Explanation** | Strong: live working app, one-step demo, 1:48 captioned walkthrough with transcript, verified one-page PDFs for A4 + Letter, repeatable test suite, clear setup, credits, AI disclosure, limitations. | Live URL, walkthrough video, repo, 26/26 tests, screenshots. | The walkthrough is silent (captions only) and is hosted in the repo/Pages rather than YouTube; a judge who only opens Devpost's video field should still find it under “Try it out”. |
 
 **Top three things that would most improve the entry if time allows**
 1. Attach the walkthrough link in the Devpost “Try it out”/video fields (and, if you want it in
@@ -328,6 +333,6 @@ npm test                 → 26 passed, 0 failed  (local, auto-starts static ser
 BASE_URL=https://thanamn.github.io/access-ed-hacks/ node tests/smoke.mjs → 26 passed, 0 failed
 npm run assets           → built assets/paperback-sample.pdf (pypdf: 1 page, 841.92 × 594.96 pt)
 npm run capture          → wrote screenshots/01…09
-npm run record + ffmpeg  → demo/paperback-walkthrough.mp4 (1:47, 1280×720, H.264, no audio)
+npm run record + ffmpeg  → demo/paperback-walkthrough.mp4 (1:48, 1280×720, H.264, no audio)
 git push origin main     → GitHub Pages deployed; https://thanamn.github.io/access-ed-hacks/ returns 200
 ```
