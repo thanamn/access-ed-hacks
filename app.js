@@ -4,17 +4,43 @@
 
   const STORAGE_KEY = 'paperback-zine-v1';
 
-  const SAMPLE = Object.freeze({
-    title: 'Check Before You Share',
-    promise: 'test a surprising claim in three quick steps',
-    hook: 'A message says: “School is closed on Friday!” What would you check before you share it?',
-    text: 'A surprising headline is built to make you feel something before you think. So first, slow down. Ask who made it: a real report has a name, a date, and a source you can find. If you cannot tell who made it, that is a clue to stop.\n\nNext, look for the same fact in two other places. If a story is true, other people can report it too. If a claim appears in one anonymous post only, do not share it yet. Tell the person who sent it what you found. Check before you share.',
-    q1: 'What three clues help you check who made a post?',
-    a1: 'A name, a date, and a source you can find.',
-    q2: 'You find a claim in one anonymous post only. What should you do next?',
-    a2: 'Wait. Look for two other trusted sources before sharing.',
-    maker: ''
+  const SAMPLES = Object.freeze({
+    share: Object.freeze({
+      title: 'Check Before You Share',
+      promise: 'test a surprising claim in three quick steps',
+      hook: 'A message says: “School is closed on Friday!” What would you check before you share it?',
+      text: 'A surprising headline is built to make you feel something before you think. So first, slow down. Ask who made it: a real report has a name, a date, and a source you can find. If you cannot tell who made it, that is a clue to stop.\n\nNext, look for the same fact in two other places. If a story is true, other people can report it too. If a claim appears in one anonymous post only, do not share it yet. Tell the person who sent it what you found. Check before you share.',
+      q1: 'What three clues help you check who made a post?',
+      a1: 'A name, a date, and a source you can find.',
+      q2: 'You find a claim in one anonymous post only. What should you do next?',
+      a2: 'Wait. Look for two other trusted sources before sharing.',
+      maker: ''
+    }),
+    water: Object.freeze({
+      title: 'The Water Cycle',
+      promise: 'trace one drop of water from the sea to the sky and back',
+      hook: 'Where does rain come from? Take a guess before you read.',
+      text: 'Water on Earth is always moving, and it never runs out. The sun heats oceans, lakes and even puddles. Some of that water turns into vapor and rises into the air. Warm air lifts the invisible gas high into the sky, where it spreads out.\n\nHigh in the sky, the air is cold, so the vapor cools and gathers into tiny droplets. Together, they make clouds. When the droplets grow too heavy, they fall as rain or snow. The water runs back to rivers and the sea, and the cycle starts again.',
+      q1: 'The sun heats oceans, lakes and puddles, and some water turns into _____.',
+      a1: 'vapor',
+      q2: 'What makes the vapor cool and gather into tiny droplets high in the sky?',
+      a2: 'Cold air high in the sky.',
+      maker: ''
+    }),
+    growth: Object.freeze({
+      title: 'Fixed or Growth Mindset',
+      promise: 'spot a fixed mindset and turn it into a growth mindset',
+      hook: 'When a subject feels hard, which voice do you hear: “I can’t do this,” or “I can’t do this yet”?',
+      text: 'Psychologist Carol Dweck described two ways people think about ability. A fixed mindset treats talent as a fixed amount: if a task feels hard, you might say, “I’m not good at this,” and stop.\n\nA growth mindset treats ability as something that grows with practice, feedback and better strategies. When work feels hard, you ask what you haven’t learned yet and what to try next. The effort is the path, not a sign you can’t do it. Mistakes become information, not a verdict.',
+      q1: 'A fixed mindset treats talent as a fixed _____.',
+      a1: 'amount',
+      q2: 'In a growth mindset, what do you ask when work feels hard?',
+      a2: 'What haven’t I learned yet, and what can I try next?',
+      maker: ''
+    })
   });
+  const SAMPLE_KEYS = Object.keys(SAMPLES);
+  const DEFAULT_SAMPLE = 'share';
 
   const EMPTY = Object.freeze({
     title: '', promise: '', hook: '', text: '',
@@ -69,10 +95,11 @@
     sizeA4: $('size-a4'),
     sizeLetter: $('size-letter'),
     toggleGuides: $('toggle-guides'),
-    pageRule: $('page-rule')
+    pageRule: $('page-rule'),
+    sampleChips: Array.from(document.querySelectorAll('.sample-chip'))
   };
 
-  let state = { ...SAMPLE, size: 'a4', guides: true };
+  let state = { ...SAMPLES[DEFAULT_SAMPLE], size: 'a4', guides: true };
   let autoQ = false;
   let renderTimer = 0;
   let saveTimer = 0;
@@ -147,6 +174,272 @@
   function autosizeTextarea() {
     autosizeOne(els.inputs.text, 190, 460);
     for (const f of ['q1', 'a1', 'q2', 'a2']) autosizeOne(els.inputs[f], 42, 120);
+  }
+
+  /* ---------- lesson checkup: plain rules, not a model ---------- */
+
+  const ck = {
+    verdict: $('checkup-verdict'),
+    words: $('check-words'),
+    paceUnit: $('check-pace-unit'),
+    paceBar: $('check-pace-bar'),
+    paceNote: $('check-pace-note'),
+    grade: $('check-grade'),
+    gradeLabel: $('check-grade-label'),
+    gradeBar: $('check-grade-bar'),
+    gradeNote: $('check-grade-note'),
+    balanceValue: $('check-balance-value'),
+    balanceA: $('check-balance-a'),
+    balanceB: $('check-balance-b'),
+    balanceNote: $('check-balance-note'),
+    coverageValue: $('check-coverage-value'),
+    coverageBar: $('check-coverage-bar'),
+    coverageNote: $('check-coverage-note'),
+    tips: $('check-tips'),
+    cards: {
+      pace: $('check-pace'),
+      readability: $('check-readability'),
+      balance: $('check-balance'),
+      coverage: $('check-coverage')
+    }
+  };
+
+  function countSyllables(word) {
+    let w = String(word).toLowerCase().replace(/[^a-z]/g, '');
+    if (!w) return 0;
+    if (w.length <= 3) return 1;
+    w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+    const groups = w.match(/[aeiouy]{1,2}/g);
+    return groups ? groups.length : 1;
+  }
+
+  function sentenceList(text) {
+    return (String(text).match(/[^.!?]+[.!?]+(?:["')\]]+)?|[^.!?]+$/g) || [])
+      .map((s) => s.replace(/\s+/g, ' ').trim())
+      .filter((s) => /[A-Za-z]/.test(s));
+  }
+
+  function normForMatch(text) {
+    return String(text).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9'\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function answerInChunk(answer, chunk) {
+    const a = normForMatch(answer);
+    const c = normForMatch(chunk);
+    if (!a || !c) return false;
+    const chunkWords = new Set(c.split(' '));
+    const all = a.split(' ').filter((t) => t.length > 1 || /\d/.test(t));
+    const content = all.filter((t) => !STOPWORDS.has(t));
+    const tokens = content.length ? content : all;
+    return tokens.length > 0 && tokens.every((t) => chunkWords.has(t));
+  }
+
+  function setCardState(card, stateName) {
+    if (!card) return;
+    card.classList.remove('is-good', 'is-tip', 'is-warn', 'is-off');
+    card.classList.add(stateName);
+  }
+
+  function updateCheckup() {
+    if (!ck.verdict) return;
+    const text = String(state.text || '');
+    const n = countWords(text);
+    const checksInput = [state.q1, state.a1, state.q2, state.a2].map((v) => String(v || '').trim());
+    const anyChecks = checksInput.some(Boolean);
+
+    // Completely empty: a calm placeholder rather than a wall of warnings.
+    if (!n && !anyChecks) {
+      ck.words.textContent = '—';
+      ck.paceUnit.textContent = 'words';
+      ck.paceBar.style.width = '0%';
+      ck.paceNote.textContent = 'Paste a lesson to see its pace.';
+      setCardState(ck.cards.pace, 'is-off');
+      ck.grade.textContent = '—';
+      ck.gradeLabel.textContent = 'plain-language check';
+      ck.gradeNote.textContent = 'Flesch–Kincaid estimate for English prose.';
+      ck.gradeBar.style.width = '0%';
+      setCardState(ck.cards.readability, 'is-off');
+      ck.balanceValue.textContent = '— / —';
+      ck.balanceA.style.flexGrow = '1';
+      ck.balanceB.style.flexGrow = '1';
+      ck.balanceNote.textContent = 'Read and Read more will split here.';
+      setCardState(ck.cards.balance, 'is-off');
+      ck.coverageValue.textContent = '0 / 2';
+      ck.coverageBar.style.width = '0%';
+      ck.coverageNote.textContent = 'Draft two checks — or paste a lesson and let PaperBack draft them.';
+      setCardState(ck.cards.coverage, 'is-off');
+      ck.verdict.textContent = 'Paste a lesson to see its checkup.';
+      ck.verdict.classList.remove('is-good', 'is-tip', 'is-warn');
+      ck.verdict.classList.add('is-off');
+      ck.tips.innerHTML = '<li class="tip-item tip-off"><span class="tip-label">Waiting</span>The checkup looks at pace, readability, chunk balance and check coverage.</li>';
+      return;
+    }
+
+    const tips = [];
+    let warnCount = 0;
+    let tuneCount = 0;
+    const addTip = (type, msg) => {
+      tips.push({ type, msg });
+      if (type === 'warn') warnCount++;
+      else if (type === 'tip') tuneCount++;
+    };
+
+    /* Pace */
+    const sec = Math.max(5, Math.round((n / 150 * 60) / 5) * 5);
+    ck.words.textContent = n ? String(n) : '—';
+    ck.paceUnit.textContent = n ? `words · ≈ ${sec} sec read` : 'words';
+    ck.paceBar.style.width = `${n ? Math.min(100, (n / 200) * 100) : 0}%`;
+    if (!n) {
+      ck.paceNote.textContent = 'Paste a lesson to see its pace.';
+      setCardState(ck.cards.pace, 'is-off');
+    } else if (n < SWEET_MIN) {
+      ck.paceNote.textContent = 'Short and light — room for one more example or detail.';
+      setCardState(ck.cards.pace, 'is-tip');
+      addTip('tip', `Room to say more: ${n} words. Aim for 80–160 so the zine feels complete.`);
+    } else if (n <= SWEET_MAX) {
+      ck.paceNote.textContent = 'In the sweet spot (80–160 words) for one sheet.';
+      setCardState(ck.cards.pace, 'is-good');
+    } else {
+      ck.paceNote.textContent = 'Over the 160-word sweet spot — trim, or the sheet shrinks the type.';
+      setCardState(ck.cards.pace, 'is-warn');
+      addTip('warn', `Long for one sheet: ${n} words. Trim toward 160 or the sheet will shrink to fit.`);
+    }
+
+    /* Readability (Flesch–Kincaid, English only) */
+    const letters = text.match(/\p{L}/gu) || [];
+    const latin = text.match(/[A-Za-z]/g) || [];
+    const latinShare = letters.length ? latin.length / letters.length : 0;
+    const sentences = sentenceList(text);
+    let grade = null;
+    if (n >= 12 && sentences.length && latinShare >= 0.6) {
+      const words = text.match(/[A-Za-z][A-Za-z'’-]*/g) || [];
+      const syllables = words.reduce((sum, w) => sum + countSyllables(w), 0);
+      if (words.length) {
+        grade = Math.max(0, 0.39 * (words.length / sentences.length) + 11.8 * (syllables / words.length) - 15.59);
+      }
+    }
+    if (grade === null) {
+      ck.grade.textContent = '—';
+      ck.gradeBar.style.width = '0%';
+      setCardState(ck.cards.readability, 'is-off');
+      if (n >= 12 && latinShare < 0.6) {
+        ck.gradeLabel.textContent = 'not scored';
+        ck.gradeNote.textContent = 'English-tuned check — not scored for this script.';
+      } else {
+        ck.gradeLabel.textContent = 'needs more text';
+        ck.gradeNote.textContent = 'Add a full lesson to estimate reading level.';
+      }
+    } else {
+      ck.grade.textContent = grade > 16 ? 'Grade 16+' : `Grade ${grade.toFixed(1)}`;
+      ck.gradeBar.style.width = `${Math.min(100, Math.max(6, (grade / 14) * 100))}%`;
+      if (grade <= 8) {
+        ck.gradeLabel.textContent = 'plain language';
+        ck.gradeNote.textContent = 'Flesch–Kincaid estimate — at or below the grade-8 plain-language target.';
+        setCardState(ck.cards.readability, 'is-good');
+      } else {
+        ck.gradeLabel.textContent = grade <= 10 ? 'a little dense' : 'dense — simplify';
+        ck.gradeNote.textContent = 'Flesch–Kincaid estimate — shorter sentences and plainer words bring it down.';
+        setCardState(ck.cards.readability, 'is-tip');
+        const level = grade > 16 ? 'above Grade 16' : `about Grade ${grade.toFixed(1)}`;
+        addTip('tip', `Reading level is ${level}. Shorter sentences and plainer words bring it down.`);
+      }
+    }
+
+    if (sentences.length) {
+      const longest = sentences
+        .map((s) => ({ text: s, count: (s.match(/[A-Za-z][A-Za-z'’-]*/g) || []).length }))
+        .sort((a, b) => b.count - a.count)[0];
+      if (longest && longest.count > 24) {
+        const quote = `${longest.text.split(/\s+/).slice(0, 7).join(' ')}…`;
+        addTip('tip', `The longest sentence has ${longest.count} words — try splitting it: “${quote}”`);
+      }
+    }
+
+    /* Chunk balance */
+    const { learn1, learn2 } = splitLesson(text);
+    const w1 = countWords(learn1);
+    const w2 = countWords(learn2);
+    ck.balanceValue.textContent = n ? `${w1} / ${w2}` : '— / —';
+    ck.balanceA.style.flexGrow = String(n ? Math.max(0.35, w1) : 1);
+    ck.balanceB.style.flexGrow = String(n ? Math.max(0.35, w2) : 1);
+    if (!n) {
+      ck.balanceNote.textContent = 'Read and Read more will split here.';
+      setCardState(ck.cards.balance, 'is-off');
+    } else if (!w1 || !w2) {
+      ck.balanceNote.textContent = 'One read is empty — add a second sentence or paragraph.';
+      setCardState(ck.cards.balance, 'is-tip');
+      addTip('tip', 'Only one reading chunk so far. Add a second sentence or paragraph for “Read more”.');
+    } else if (Math.max(w1, w2) / Math.min(w1, w2) > 1.6) {
+      ck.balanceNote.textContent = 'Uneven — move a sentence from the longer read.';
+      setCardState(ck.cards.balance, 'is-tip');
+      addTip('tip', `Chunks are uneven (${w1} vs ${w2} words). Move a sentence to even them out.`);
+    } else {
+      ck.balanceNote.textContent = 'Read and Read more are about even.';
+      setCardState(ck.cards.balance, 'is-good');
+    }
+
+    /* Checks: both drafted, and cloze answers found in the text */
+    const checks = [
+      { q: checksInput[0], a: checksInput[1], chunk: learn1, read: 'Read', n: 1 },
+      { q: checksInput[2], a: checksInput[3], chunk: learn2, read: 'Read more', n: 2 }
+    ];
+    let ready = 0;
+    let clozeTotal = 0;
+    let clozeOk = 0;
+    const missing = [];
+    const badCloze = [];
+    for (const c of checks) {
+      const complete = Boolean(c.q && c.a);
+      if (complete) ready++;
+      if (!complete) {
+        const what = !c.q && !c.a ? 'a question and an answer' : !c.q ? 'a question' : 'an answer';
+        missing.push(`Check ${c.n} needs ${what}.`);
+      } else if (/_{3,}/.test(c.q)) {
+        clozeTotal++;
+        if (answerInChunk(c.a, c.chunk)) clozeOk++;
+        else badCloze.push(`The answer to Check ${c.n} (“${c.a}”) isn’t in ${c.read} word-for-word — fix the blank or the answer.`);
+      }
+    }
+    ck.coverageValue.textContent = `${ready} / 2`;
+    ck.coverageBar.style.width = `${(ready / 2) * 100}%`;
+    if (ready < 2) {
+      ck.coverageNote.textContent = `${ready} of 2 checks ready — finish the other.`;
+      setCardState(ck.cards.coverage, 'is-warn');
+      missing.forEach((m) => addTip('warn', m));
+    } else if (!clozeTotal) {
+      ck.coverageNote.textContent = 'Both checks are written. Custom questions aren’t auto-checked.';
+      setCardState(ck.cards.coverage, 'is-good');
+    } else if (!badCloze.length) {
+      ck.coverageNote.textContent = clozeOk === 2
+        ? 'Cloze answers were found word-for-word in their reading.'
+        : 'The cloze answer was found in its reading.';
+      setCardState(ck.cards.coverage, 'is-good');
+    } else {
+      ck.coverageNote.textContent = 'A cloze answer isn’t in the text — see the note below.';
+      setCardState(ck.cards.coverage, 'is-warn');
+      badCloze.forEach((m) => addTip('warn', m));
+    }
+
+    tips.sort((a, b) => (a.type === 'warn' ? 0 : 1) - (b.type === 'warn' ? 0 : 1));
+    if (!tips.length) {
+      ck.tips.innerHTML = '<li class="tip-item tip-good"><span class="tip-label">Clear</span>No notes — this lesson is ready to print.</li>';
+    } else {
+      ck.tips.innerHTML = tips.slice(0, 5).map((t) => (
+        `<li class="tip-item tip-${t.type}"><span class="tip-label">${t.type === 'warn' ? 'Fix' : 'Tune'}</span>${esc(t.msg)}</li>`
+      )).join('');
+    }
+
+    ck.verdict.classList.remove('is-good', 'is-tip', 'is-warn', 'is-off');
+    if (warnCount) {
+      ck.verdict.textContent = `${warnCount} fix${warnCount === 1 ? '' : 'es'} before you print.`;
+      ck.verdict.classList.add('is-warn');
+    } else if (tuneCount) {
+      ck.verdict.textContent = `Ready to print — ${tuneCount} optional tune-up${tuneCount === 1 ? '' : 's'}.`;
+      ck.verdict.classList.add('is-tip');
+    } else {
+      ck.verdict.textContent = 'Looks ready to print.';
+      ck.verdict.classList.add('is-good');
+    }
   }
 
   function splitLesson(raw) {
@@ -305,6 +598,7 @@
             <p class="p-kicker">2 · Think first</p>
             <h4 class="p-title">Before you read</h4>
             <p class="p-lead">${esc(hook)}</p>
+            <p class="p-mission"><span class="p-mission-label">Your job</span>Learn this well enough to teach it to someone on page 7.</p>
             <div class="write-lines" aria-hidden="true"><span></span><span></span><span></span></div>
             <p class="p-note">Guess first, or talk it over with someone. You can change your mind later.</p>
             <div class="p-foot"><span>Think first</span><span>2 / 8</span></div>
@@ -329,7 +623,8 @@
             <h4 class="p-title">Try it</h4>
             <p class="p-q">${qHTML(q1, 'Your first check question will appear here.')}</p>
             <div class="write-lines" aria-hidden="true"><span></span><span></span><span></span></div>
-            <p class="p-note">Try it on your own first. Answers are on the back cover — turn the zine around.</p>
+            <div class="p-sure"><span class="p-sure-label">How sure?</span><span class="p-pill">Not yet</span><span class="p-pill">Almost</span><span class="p-pill">Got it</span></div>
+            <p class="p-note">Answer from memory — no peeking. Turn the zine around after Check 2 to check both.</p>
             <div class="p-foot"><span>Check 1</span><span>4 / 8</span></div>
           </div>`
       },
@@ -352,7 +647,8 @@
             <h4 class="p-title">Try it again</h4>
             <p class="p-q">${qHTML(q2, 'Your second check question will appear here.')}</p>
             <div class="write-lines" aria-hidden="true"><span></span><span></span><span></span></div>
-            <p class="p-note">Answers are on the back cover — upside down on purpose.</p>
+            <div class="p-sure"><span class="p-sure-label">How sure?</span><span class="p-pill">Not yet</span><span class="p-pill">Almost</span><span class="p-pill">Got it</span></div>
+            <p class="p-note">Turn the zine around to check both answers. Notice anything that surprised you.</p>
             <div class="p-foot"><span>Check 2</span><span>6 / 8</span></div>
           </div>`
       },
@@ -385,7 +681,8 @@
               <p class="answer-text">${aHTML(a1, 'Answer 1 will appear here.')}</p>
               <p class="answer-label">Check 2</p>
               <p class="answer-text">${aHTML(a2, 'Answer 2 will appear here.')}</p>
-              <p class="back-line">Ask someone else what they think. Explaining helps.</p>
+              <p class="back-line back-line-cue"><strong>Missed one you felt sure about?</strong> That surprise is a cue — ask why the right answer fits.</p>
+              <p class="back-line"><strong>One week from now:</strong> cover the answers and try Checks 1 &amp; 2 again.</p>
             </div>
             <p class="p-foot"><span>PaperBack · 1 sheet</span><span>8 / 8</span></div>
           </div>`
@@ -484,7 +781,22 @@
     }
 
     updateWordCount();
+    updateCheckup();
+    syncSampleChips();
     layoutSheet();
+  }
+
+  function getActiveSampleKey() {
+    return SAMPLE_KEYS.find((key) => FIELDS.every((f) => String(state[f] || '') === String(SAMPLES[key][f] || ''))) || null;
+  }
+
+  function syncSampleChips() {
+    const active = getActiveSampleKey();
+    for (const chip of els.sampleChips) {
+      const on = chip.dataset.sample === active;
+      chip.classList.toggle('is-active', on);
+      chip.setAttribute('aria-pressed', String(on));
+    }
   }
 
   function scheduleRender() {
@@ -518,8 +830,9 @@
     autosizeTextarea();
   }
 
-  function loadSample() {
-    for (const f of FIELDS) state[f] = SAMPLE[f];
+  function loadSample(key) {
+    const which = key && SAMPLES[key] ? key : (getActiveSampleKey() || DEFAULT_SAMPLE);
+    for (const f of FIELDS) state[f] = SAMPLES[which][f];
     autoQ = false;
     syncInputs();
     renderNow();
@@ -578,8 +891,11 @@
       }
     });
 
-    els.btnSample.addEventListener('click', loadSample);
+    els.btnSample.addEventListener('click', () => loadSample());
     els.btnBlank.addEventListener('click', startBlank);
+    for (const chip of els.sampleChips) {
+      chip.addEventListener('click', () => loadSample(chip.dataset.sample));
+    }
     els.btnRedraft.addEventListener('click', () => {
       autoQ = true;
       draftQuestions();

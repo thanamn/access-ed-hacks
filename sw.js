@@ -1,11 +1,12 @@
 /* PaperBack service worker — caches the app shell so the maker keeps working offline.
    It never touches accounts, analytics, or cross-origin requests. */
-const CACHE = 'paperback-v3';
+const CACHE = 'paperback-v4';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './clock.js',
   './manifest.webmanifest',
   './assets/favicon.svg',
   './assets/icon-192.png',

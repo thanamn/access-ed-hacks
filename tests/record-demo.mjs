@@ -1,9 +1,11 @@
-/* Records the silent, captioned 1:48 walkthrough from the real app.
+/* Records the silent, captioned 2:11 walkthrough from the real app.
    Run: npm run record   (starts a local server if :4173 is not up; needs Chrome + `npx playwright install ffmpeg`)
    Output: a raw .webm in the OS temp dir (paperback-demo/raw.webm); the trimmed, H.264-encoded
    demo/paperback-walkthrough.mp4 is produced from it with ffmpeg (system ffmpeg, libx264):
-     ffmpeg -y -ss 0.8 -i raw.webm -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -an demo/paperback-walkthrough.mp4
-   The lead-in (blank frames before the caption appears) is printed at the end of the run. */
+     ffmpeg -y -ss <lead-in> -i raw.webm -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -an demo/paperback-walkthrough.mp4
+   The lead-in (blank frames before the first caption) is printed at the end of the run; for the
+   committed cut it was 0.5 s. Uses screenshots/05-print-sheet-a4.png for the print overlay, so
+   run `npm run capture` first. */
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
@@ -36,7 +38,7 @@ if (!(await reachable())) {
 }
 
 /* ---------- assets embedded into the recording overlay ---------- */
-const printShot = fs.readFileSync(path.join(root, 'screenshots', '04-print-sheet-a4.png')).toString('base64');
+const printShot = fs.readFileSync(path.join(root, 'screenshots', '05-print-sheet-a4.png')).toString('base64');
 
 /* ---------- helpers ---------- */
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -170,14 +172,14 @@ async function scrollToSelector(selector, offset = 84, settle = 1100) {
 }
 
 /* ---------- the walkthrough ---------- */
-const TOTAL = 9;
+const TOTAL = 12;
 
 t0 = Date.now();
 await setupChrome();
 
 /* 1 — Hook */
-await caption(1, TOTAL, 'Most AI education tools ask learners to bring more technology.', 'PaperBack asks the teacher to press print.');
-mark('hook', 'Most AI education tools ask learners to bring more technology. PaperBack asks the teacher to press print.');
+await caption(1, TOTAL, 'Most AI education tools ask learners to bring more technology.', 'PaperBack asks the teacher to press print — backed by reading and retrieval research.');
+mark('hook', 'Most AI education tools ask learners to bring more technology. PaperBack asks the teacher to press print — backed by reading and retrieval research.');
 await sleep(2300);
 await moveCursorTo('.hero-actions .btn-primary');
 await sleep(3200);
@@ -189,61 +191,72 @@ mark('contrast', 'A typical online lesson needs a device, Wi-Fi, an account, and
 await moveCursorXY('.need-paper', 250, 170);
 await sleep(6000);
 
-/* 3 — Maker overview */
-await scrollToSelector('#maker', 84);
-await caption(3, TOTAL, 'The teacher pastes 80–160 words. PaperBack splits it into two reads and drafts two checks.', 'Drafting uses a few lines of simple rules — not a model.');
-mark('maker overview', 'The teacher pastes 80–160 words. PaperBack splits it into two reads and drafts two checks. Drafting uses a few lines of simple rules — not a model.');
-await sleep(1800);
-await moveCursorXY('.preview .sheet-viewport', 0, -40);
+/* 3 — The evidence hook */
+await scrollToSelector('#why', 84);
+await caption(3, TOTAL, 'Paper isn’t magic. It wins where the page holds still.', '2026 network meta-analysis, 56 studies: paper’s edge is largest when screens force scrolling.');
+mark('evidence hook', 'Paper isn’t magic. It wins where the page holds still. 2026 network meta-analysis, 56 studies: paper’s edge is largest when screens force scrolling.');
+await moveCursorXY('.study-lead', 260, 150);
 await sleep(5200);
 
-/* 4 — Start blank, type a real lesson, watch checks draft */
-await caption(4, TOTAL, 'Start blank. Type a title and a short lesson — the checks draft themselves as you type.');
-mark('blank typing', 'Start blank. Type a title and a short lesson — the checks draft themselves as you type.');
+/* 4 — Maker overview */
+await scrollToSelector('#maker', 84);
+await caption(4, TOTAL, 'The teacher pastes 80–160 words. PaperBack splits it into two reads and drafts two checks.', 'Drafting uses a few lines of simple rules — not a model.');
+mark('maker overview', 'The teacher pastes 80–160 words. PaperBack splits it into two reads and drafts two checks. Drafting uses a few lines of simple rules — not a model.');
+await sleep(1600);
+await moveCursorXY('.preview .sheet-viewport', 0, -40);
+await sleep(4700);
+
+/* 5 — Start blank, type, auto-draft, checkup reacts */
+await caption(5, TOTAL, 'Start blank. Type a lesson — the checks draft themselves, and the checkup reads it as you go.', 'Plain rules: word count, Flesch–Kincaid, chunk balance, check coverage.');
+mark('blank typing + checkup', 'Start blank. Type a lesson — the checks draft themselves, and the checkup reads it as you go. Plain rules: word count, Flesch–Kincaid, chunk balance, check coverage.');
 await cursorClick('#btn-blank');
-await sleep(700);
+await sleep(600);
 await page.locator('#btn-blank').scrollIntoViewIfNeeded();
 await page.locator('#in-title').click();
 await page.keyboard.type('The Water Cycle', { delay: 45 });
-await sleep(350);
+await sleep(300);
 await page.locator('#in-text').click();
 await page.keyboard.type('Water moves from the sea into the air as vapor. The sun heats the water and it rises.', { delay: 16 });
 await page.keyboard.press('Enter');
 await page.keyboard.press('Enter');
 await page.keyboard.type('Then the vapor cools into clouds, and rain falls back down.', { delay: 16 });
-await sleep(900);
+await sleep(800);
 await scrollToSelector('.questions-field', 150);
 await moveCursorXY('#in-q1', 160, 10);
-await sleep(3100);
-await moveCursorXY('#in-a1', 140, 0);
-await sleep(2200);
-
-/* 5 — Load the sample lesson */
-await scrollToSelector('#maker', 84);
-await caption(5, TOTAL, 'Or load the built-in 96-word sample: “Check Before You Share.”', 'Fits on one sheet — auto-fit shrinks type from 11.5 pt to 8 pt if needed.');
-mark('load sample', 'Or load the built-in 96-word sample: “Check Before You Share.” Fits on one sheet — auto-fit shrinks type from 11.5 pt to 8 pt if needed.');
-await cursorClick('#btn-sample');
-await sleep(1100);
-await moveCursorXY('#fit-status', 0, 0);
+await sleep(1700);
+await scrollToSelector('#checkup', 120);
+await moveCursorXY('#checkup-verdict', 0, 0);
 await sleep(3600);
 
-/* 6 — Reading order */
-await caption(6, TOTAL, 'Read pages 1–8: think first, read, check, read more, check again, teach it back.', 'Page 8 holds the answers upside down — on purpose.');
-mark('reader tab', 'Read pages 1–8: think first, read, check, read more, check again, teach it back. Page 8 holds the answers upside down — on purpose.');
+/* 6 — Ready-made lessons + clean checkup */
+await scrollToSelector('#maker', 84);
+await caption(6, TOTAL, 'Or open a ready-made lesson — and watch the checkup turn clean.', 'Pace, readability, chunk balance and check coverage in one glance.');
+mark('samples + checkup', 'Or open a ready-made lesson — and watch the checkup turn clean. Pace, readability, chunk balance and check coverage in one glance.');
+await cursorClick('.sample-chip[data-sample="water"]');
+await sleep(650);
+await scrollToSelector('#checkup', 130);
+await sleep(3200);
+await scrollToSelector('#maker', 84);
+await cursorClick('.sample-chip[data-sample="share"]');
+await sleep(900);
+
+/* 7 — Reading order */
+await caption(7, TOTAL, 'Read pages 1–8: think first, read, check, read more, check again, turn, then teach it back.', 'Answers wait upside down on page 8, with a one-week re-test.');
+mark('reader tab', 'Read pages 1–8: think first, read, check, read more, check again, turn, then teach it back. Answers wait upside down on page 8, with a one-week re-test.');
 await cursorClick('#tab-reader');
 await sleep(600);
 await scrollToSelector('.preview', 84);
-await sleep(2300);
+await sleep(2200);
 for (let i = 0; i < 4; i++) {
   await hideCursor();
   await page.evaluate(() => window.scrollBy({ top: 405, behavior: 'smooth' }));
-  await sleep(1900);
+  await sleep(1800);
   if (i === 1) await moveCursorXY('#panel-reader .reader-card:nth-child(4) .zpage', 60, 120);
 }
-await sleep(1400);
+await sleep(1200);
 
-/* 7 — The printed sheet (actual print output) */
-await caption(7, TOTAL, 'Print / Save PDF gives exactly one A4 or Letter page.', 'The test suite checks page count and panel geometry on every run.');
+/* 8 — The printed sheet (actual print output) */
+await caption(8, TOTAL, 'Print / Save PDF gives exactly one A4 or Letter page.', 'The test suite checks page count and panel geometry on every run.');
 mark('print sheet', 'Print / Save PDF gives exactly one A4 or Letter page. The test suite checks page count and panel geometry on every run.');
 await hideCursor();
 await page.evaluate((b64) => {
@@ -252,26 +265,48 @@ await page.evaluate((b64) => {
   el.innerHTML = `<span class="demo-print-label">Actual A4 print output · 1 page</span><img alt="" src="data:image/png;base64,${b64}">`;
   document.body.appendChild(el);
 }, printShot);
-await sleep(6800);
+await sleep(6500);
 await page.evaluate(() => document.getElementById('demo-print')?.remove());
 
-/* 8 — Fold guide */
-await caption(8, TOTAL, 'Fold long ways, short ways, then cut once through the two centre panels.', 'Push the ends together, flatten — no glue, staples, or tape.');
+/* 9 — Lesson clock */
+await hideCursor();
+await scrollToSelector('.run-board', 100);
+await caption(9, TOTAL, 'Run the room: a six-beat, 10-minute clock paces two checks, a turn and a teach-back.', 'Start it and the current beat moves with the timer.');
+mark('lesson clock', 'Run the room: a six-beat, 10-minute clock paces two checks, a turn and a teach-back. Start it and the current beat moves with the timer.');
+await cursorClick('#clock-toggle');
+await sleep(2700);
+await cursorClick('#clock-next');
+await sleep(2200);
+await cursorClick('#clock-toggle');
+await sleep(700);
+
+/* 10 — Fold guide */
+await caption(10, TOTAL, 'Fold long ways, short ways, then cut once through the two centre panels.', 'Push the ends together, flatten — no glue, staples, or tape.');
 mark('fold guide', 'Fold long ways, short ways, then cut once through the two centre panels. Push the ends together, flatten — no glue, staples, or tape.');
 await scrollToSelector('#fold', 84);
 await sleep(1400);
 await moveCursorXY('.fold-sheet', 195, 190);
 await sleep(1200);
 await moveCursorXY('.fold-steps .fold-step:nth-child(4)', 60, 60);
-await sleep(3000);
+await sleep(2700);
 await moveCursorXY('.fold-sheet', 255, 191);
-await sleep(2600);
+await sleep(2200);
 
-/* 9 — Offline & limits */
+/* 11 — The learning spine + sources */
+await hideCursor();
+await scrollToSelector('.spine-wrap', 100);
+await caption(11, TOTAL, 'Every panel is a deliberate move: retrieval, teaching expectancy, confidence before answers, spacing.', 'Sources, effect sizes and honest caveats are on the page and in RESEARCH.md.');
+mark('learning spine', 'Every panel is a deliberate move: retrieval, teaching expectancy, confidence before answers, spacing. Sources, effect sizes and honest caveats are on the page and in RESEARCH.md.');
+await moveCursorXY('.spine-step:nth-child(4)', 60, 60);
+await sleep(1400);
+await moveCursorXY('.spine-step:nth-child(7)', 60, 60);
+await sleep(4100);
+
+/* 12 — Offline & limits */
 await scrollToSelector('#maker', 84);
-await caption(9, TOTAL, 'No accounts, no cookies, no uploads — and after one visit, it reloads offline.');
-mark('offline readiness', 'No accounts, no cookies, no uploads — and after one visit, it reloads offline.');
-await sleep(3600);
+await caption(12, TOTAL, 'No accounts, no cookies, no uploads — and after one visit, the maker reloads offline.');
+mark('offline readiness', 'No accounts, no cookies, no uploads — and after one visit, the maker reloads offline.');
+await sleep(2600);
 await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 15000 });
 await hideCursor();
 await context.setOffline(true);
@@ -280,19 +315,19 @@ await page.evaluate(() => document.fonts.ready);
 await sleep(900);
 await setupChrome();
 await scrollToSelector('#maker', 84);
-await caption(9, TOTAL, 'Offline reload: served from cache, and editing still updates the zine.', 'Limits: paper isn’t screen-reader-first, checks are simple rules, and we haven’t tested with a class yet.');
-mark('offline reload + limits', 'Offline reload: served from cache, and editing still updates the zine. Limits: paper isn’t screen-reader-first, checks are simple rules, and we haven’t tested with a class yet.');
+await caption(12, TOTAL, 'Offline reload: served from cache, and editing still updates the zine.', 'Limits: research-informed, not research-proven; a checkup is a copy editor, not a judge.');
+mark('offline reload + limits', 'Offline reload: served from cache, and editing still updates the zine. Limits: research-informed, not research-proven; a checkup is a copy editor, not a judge.');
 await moveCursorXY('#in-title', 0, 0);
 await page.locator('#in-title').click();
 await page.keyboard.press('End');
 await sleep(200);
-await page.keyboard.type(' — offline', { delay: 55 });
-await sleep(700);
+await page.keyboard.type(' — offline', { delay: 50 });
+await sleep(600);
 await moveCursorXY('.preview-head', -120, 20);
-await sleep(2900);
-await scrollToSelector('#limits', 84, 1300);
+await sleep(2200);
+await scrollToSelector('#limits', 84, 1200);
 await moveCursorXY('.limits-grid .limit-card:nth-child(2)', 0, 40);
-await sleep(5200);
+await sleep(4300);
 await context.setOffline(false);
 
 /* End card */
@@ -306,7 +341,7 @@ await page.evaluate(() => {
     <div class="demo-end-kicker">A pocket lesson</div>
     <div class="demo-end-title">One sheet. Eight pages.<br><em>Zero Wi-Fi.</em></div>
     <div class="demo-end-url">thanamn.github.io/access-ed-hacks</div>
-    <div class="demo-end-foot">Built with AI help. Runs zero AI. · Sample PDF, source and tests are in the repo.</div>`;
+    <div class="demo-end-foot">Built with AI help. Runs zero AI. · Research notes, sample PDF, source and tests are in the repo.</div>`;
   document.body.appendChild(end);
 });
 mark('end card', 'One sheet. Eight pages. Zero Wi-Fi. thanamn.github.io/access-ed-hacks — Built with AI help. Runs zero AI.');

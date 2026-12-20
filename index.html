@@ -29,12 +29,13 @@
           <path d="M26.8 5.8l6.2-3.2v15.2l-6.2 3.2z" fill="#FFD24C" stroke="#1E2547" stroke-width="1.4" stroke-linejoin="round"/>
         </svg>
         <span class="brand-word">PaperBack</span>
-        <span class="brand-tag">for AccessED Hacks 2026</span>
+        <span class="brand-tag">Free · no login · no Wi-Fi</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
         <a href="#maker">Make a zine</a>
+        <a href="#run">Run it</a>
         <a href="#fold">How it folds</a>
-        <a href="#why">Why paper</a>
+        <a href="#why">Why it works</a>
         <a href="#limits">The edges</a>
       </nav>
     </div>
@@ -45,16 +46,17 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>A pocket-lesson maker for offline classrooms</p>
         <h1 id="hero-title">One sheet.<br><span class="hl">Eight pages.</span><br><em>Zero Wi-Fi.</em></h1>
-        <p class="hero-lede">PaperBack turns a short lesson into a foldable pocket zine your learners can keep, pass on, and use without a device, an account, or a battery.</p>
+        <p class="hero-lede">PaperBack turns a short lesson into a foldable pocket zine your learners can keep, pass on, and use without a device, an account, or a battery. Behind the paper is a 10-minute learning spine built from reading and retrieval research.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#maker">Make a zine <span class="btn-arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#fold">See how it folds</a>
+          <a class="btn btn-ghost" href="#why">See the evidence</a>
         </div>
         <ul class="hero-facts" aria-label="At a glance">
           <li><strong>1</strong><span>sheet of paper</span></li>
           <li><strong>8</strong><span>pages</span></li>
           <li><strong>0</strong><span>student logins</span></li>
         </ul>
+        <p class="hero-proof"><a href="#why">Why it works: fixed pages, two retrieval checks, teaching expectancy, confidence-before-answers <span aria-hidden="true">↓</span></a></p>
       </div>
 
       <div class="hero-art" aria-hidden="true">
@@ -135,7 +137,14 @@
         <div class="section-head">
           <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>The maker</p>
           <h2 id="maker-title">Paste a lesson. Print one page. Fold.</h2>
-          <p class="section-lede">Aim for 80–160 words: one idea, two short reads, two checks. Everything stays in this browser — no account, no model, no upload.</p>
+          <p class="section-lede">Aim for 80–160 words: one idea, two short reads, two checks. Then give it a checkup below — everything stays in this browser, with no account, no model, and no upload.</p>
+        </div>
+
+        <div class="sample-strip" role="group" aria-label="Ready-made lessons">
+          <span class="sample-strip-label">Ready-made lessons</span>
+          <button type="button" class="sample-chip is-active" data-sample="share" aria-pressed="true">Check Before You Share</button>
+          <button type="button" class="sample-chip" data-sample="water" aria-pressed="false">The Water Cycle</button>
+          <button type="button" class="sample-chip" data-sample="growth" aria-pressed="false">Fixed or Growth Mindset</button>
         </div>
 
         <div class="maker-grid">
@@ -255,6 +264,124 @@
             </div>
           </section>
         </div>
+
+        <section class="checkup" id="checkup" aria-labelledby="checkup-title">
+          <div class="checkup-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>The checkup</p>
+              <h3 id="checkup-title">A copy editor for lesson design.</h3>
+            </div>
+            <p class="checkup-verdict" id="checkup-verdict">Looks ready to print.</p>
+          </div>
+
+          <ul class="check-grid">
+            <li class="check-card" id="check-pace">
+              <p class="check-tag">Pace</p>
+              <p class="check-value"><strong id="check-words">96</strong><span id="check-pace-unit">words · ≈ 40 sec read</span></p>
+              <div class="meter" aria-hidden="true"><span id="check-pace-bar"></span></div>
+              <p class="check-note" id="check-pace-note">In the sweet spot (80–160 words) for one sheet.</p>
+            </li>
+            <li class="check-card" id="check-readability">
+              <p class="check-tag">Readability</p>
+              <p class="check-value"><strong id="check-grade">Grade 2.8</strong><span id="check-grade-label">plain language</span></p>
+              <div class="meter" aria-hidden="true"><span id="check-grade-bar"></span></div>
+              <p class="check-note" id="check-grade-note">Flesch–Kincaid estimate — at or below the grade-8 plain-language target.</p>
+            </li>
+            <li class="check-card" id="check-balance">
+              <p class="check-tag">Chunk balance</p>
+              <p class="check-value"><strong id="check-balance-value">48 / 48</strong><span>words per read</span></p>
+              <div class="split-bar" aria-hidden="true"><span id="check-balance-a"></span><span id="check-balance-b"></span></div>
+              <p class="check-note" id="check-balance-note">Read and Read more are about even.</p>
+            </li>
+            <li class="check-card" id="check-coverage">
+              <p class="check-tag">Checks</p>
+              <p class="check-value"><strong id="check-coverage-value">2 / 2</strong><span>ready to print</span></p>
+              <div class="meter" aria-hidden="true"><span id="check-coverage-bar"></span></div>
+              <p class="check-note" id="check-coverage-note">Both checks are written. Custom questions aren’t auto-checked.</p>
+            </li>
+          </ul>
+
+          <div class="check-notes">
+            <p class="check-notes-title">Editor’s notes</p>
+            <ul class="check-tips" id="check-tips"><li class="tip-item tip-good"><span class="tip-label">Clear</span>No notes — this lesson is ready to print.</li></ul>
+          </div>
+          <p class="check-foot">Plain rules, not a model: word counts, Flesch–Kincaid, chunk balance and answer matching run in this browser. They can’t judge whether an explanation is true or worth learning — that is still your job. <a href="#why">Why these checks?</a></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="run" id="run" aria-labelledby="run-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Run it live</p>
+          <h2 id="run-title">Ten minutes. Six beats. One zine.</h2>
+          <p class="section-lede">Attention drifts in short cycles; a quick check or a page turn helps reset it. The learning spine already spaces two retrieval checks and a teach-back across a single 10-minute lesson. This clock runs the room for you.</p>
+        </div>
+
+        <div class="run-board">
+          <div class="clock-card" id="clock-card">
+            <p class="clock-kicker">Lesson clock · <span id="clock-total">10:00</span> total</p>
+            <p class="clock-phase" id="clock-phase">Beat 1 of 6 · Think first</p>
+            <p class="clock-time" id="clock-time" role="timer" aria-live="off">01:30</p>
+            <div class="clock-bar" aria-hidden="true"><span id="clock-progress"></span></div>
+            <p class="clock-meta"><span id="clock-remaining">10:00 left in the lesson</span><span class="clock-page" id="clock-page">Page 2</span></p>
+            <p class="clock-move" id="clock-move">Read the hook aloud. Learners jot a guess — no peeking at page 3 yet.</p>
+            <div class="clock-controls">
+              <button type="button" class="btn btn-banana" id="clock-toggle">Start 10-minute run</button>
+              <button type="button" class="btn btn-outline-light" id="clock-next">Next beat</button>
+              <button type="button" class="btn btn-outline-light" id="clock-reset">Reset</button>
+            </div>
+            <p class="clock-upnext" id="clock-upnext">Up next: Read · 2:00 · Page 3</p>
+            <p class="visually-hidden" id="clock-live" role="status" aria-live="polite"></p>
+          </div>
+
+          <ol class="run-steps" id="run-steps">
+            <li class="run-step is-current" data-phase="0" aria-current="step">
+              <span class="run-step-no" aria-hidden="true">1</span>
+              <div class="run-step-body">
+                <div class="run-step-top"><h3>Think first</h3><span class="run-time">0:00–1:30</span><span class="run-page">Page 2</span></div>
+                <p>Read the hook aloud. Learners jot a guess — no peeking at page 3 yet.</p>
+              </div>
+            </li>
+            <li class="run-step" data-phase="1">
+              <span class="run-step-no" aria-hidden="true">2</span>
+              <div class="run-step-body">
+                <div class="run-step-top"><h3>Read</h3><span class="run-time">1:30–3:30</span><span class="run-page">Page 3</span></div>
+                <p>Silent reading. Underline one clue you could use on the next page.</p>
+              </div>
+            </li>
+            <li class="run-step" data-phase="2">
+              <span class="run-step-no" aria-hidden="true">3</span>
+              <div class="run-step-body">
+                <div class="run-step-top"><h3>Check 1</h3><span class="run-time">3:30–5:00</span><span class="run-page">Page 4</span></div>
+                <p>Answer from memory, then circle how sure you are. Still no flipping.</p>
+              </div>
+            </li>
+            <li class="run-step" data-phase="3">
+              <span class="run-step-no" aria-hidden="true">4</span>
+              <div class="run-step-body">
+                <div class="run-step-top"><h3>Read more + Check 2</h3><span class="run-time">5:00–7:30</span><span class="run-page">Pages 5–6</span></div>
+                <p>Read the second chunk, answer Check 2, and circle your confidence.</p>
+              </div>
+            </li>
+            <li class="run-step" data-phase="4">
+              <span class="run-step-no" aria-hidden="true">5</span>
+              <div class="run-step-body">
+                <div class="run-step-top"><h3>Turn &amp; check</h3><span class="run-time">7:30–8:30</span><span class="run-page">Page 8</span></div>
+                <p>Turn the zine around. Check both answers and notice what surprised you.</p>
+              </div>
+            </li>
+            <li class="run-step" data-phase="5">
+              <span class="run-step-no" aria-hidden="true">6</span>
+              <div class="run-step-body">
+                <div class="run-step-top"><h3>Teach it back</h3><span class="run-time">8:30–10:00</span><span class="run-page">Page 7</span></div>
+                <p>Pairs: explain it in your own words, ask one question each, then swap.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <p class="run-note"><strong>The clock is optional.</strong> It runs entirely in this browser — silent, offline, no account. The zine works without it and the timings are a starting point, not a rule. Finish with one exit ticket: <em>“One question I still have…”</em></p>
       </div>
     </section>
 
@@ -322,30 +449,133 @@
     <section class="why" id="why" aria-labelledby="why-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Why paper?</p>
-          <h2 id="why-title">We removed the login, the download, and the battery.</h2>
-          <p class="section-lede">Education-access tools usually ask the learner to bring more technology. We asked the teacher to press print.</p>
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>The evidence</p>
+          <h2 id="why-title">Paper isn’t magic. It wins where the page holds still.</h2>
+          <p class="section-lede">PaperBack isn’t a nostalgia trick. Every panel is a deliberate move drawn from reading and learning research — and we’re candid about what those findings do and don’t say.</p>
         </div>
 
-        <div class="why-grid">
-          <article class="why-card">
-            <span class="why-num" aria-hidden="true">01</span>
-            <h3>The device is paper.</h3>
-            <p>One sheet becomes an eight-page mini-textbook. It works in a blackout, on a shared desk, in a pocket, and after the school Wi-Fi goes home for the day. No second screen, no account, no charging.</p>
+        <div class="evidence-grid">
+          <article class="study-card study-lead">
+            <p class="study-tag">2026 · Network meta-analysis · 56 studies</p>
+            <h3>Fixed pages beat scroll when keeping your place matters.</h3>
+            <p>Ranked against tablets, e-readers, computers and phones, paper came first for reading comprehension. When readers had to <strong>scroll</strong> to follow the text, paper’s edge was clear — <strong>Hedges’ g = 0.35–0.48</strong>. When nothing needed scrolling, differences shrank to <strong>g = 0.03–0.12</strong>.</p>
+            <p class="study-takeaway"><strong>Our move:</strong> one fixed sheet, eight fixed panels, no scrolling, no tabs, nothing buzzing. The learner’s whole lesson sits in one field of view.</p>
+            <p class="study-cite">Clinton-Lisell &amp; Litzinger (2026), <em>Education and Information Technologies</em> 31, 1611–1643</p>
           </article>
-          <article class="why-card">
-            <span class="why-num" aria-hidden="true">02</span>
-            <h3>Designed for a teacher’s real constraints.</h3>
-            <p>A4 or Letter. Black-and-white safe. No bleed, staples, or app install. The maker runs in any browser, and the only cost per learner is one photocopy.</p>
+
+          <article class="study-card">
+            <p class="study-tag">Retrieval practice</p>
+            <h3>Two checks before the answers.</h3>
+            <p>Across 50 classroom experiments (n = 5,374), retrieval practice produced medium or large learning benefits in 57% of effect sizes. Left to choose, learners tend to reread instead.</p>
+            <p class="study-takeaway"><strong>Our move:</strong> the zine asks for answers <em>before</em> it gives them, so retrieval is the default path, not a study tip.</p>
+            <p class="study-cite">Agarwal, Nunes &amp; Blunt (2021); Karpicke, Butler &amp; Roediger (2009)</p>
           </article>
-          <article class="why-card">
-            <span class="why-num" aria-hidden="true">03</span>
-            <h3>A complete mini-lesson, not a printout.</h3>
-            <p>Every zine has the same learning spine: a think-first question, two short reads, two quick checks, a teach-it-back prompt, and an upside-down answer key that rewards turning the page.</p>
+
+          <article class="study-card">
+            <p class="study-tag">Teaching expectancy</p>
+            <h3>“You’ll teach this” changes how you read.</h3>
+            <p>A 2024 meta-analysis of 39 studies found learning-by-teaching helped most when learners <strong>expected</strong> to teach: g = 0.48, versus g = −0.02 without that expectancy.</p>
+            <p class="study-takeaway"><strong>Our move:</strong> page 2 says “Your job: learn this well enough to teach it on page 7” — before the first word of the lesson is read.</p>
+            <p class="study-cite">Kobayashi (2024), <em>Educational Psychology Review</em> 36, 26</p>
+          </article>
+
+          <article class="study-card">
+            <p class="study-tag">Confidence &amp; surprise</p>
+            <h3>Missed it while sure? That surprise sticks.</h3>
+            <p>High-confidence errors are more likely to be corrected after feedback than low-confidence ones — the hypercorrection effect.</p>
+            <p class="study-takeaway"><strong>Our move:</strong> “How sure?” circles sit above every check, and answers wait upside down on page 8. A wrong-but-sure answer gets a question, not a red X: <em>why does the right answer fit?</em></p>
+            <p class="study-cite">Butterfield &amp; Metcalfe (2006), <em>Metacognition and Learning</em> 1, 69–84</p>
+          </article>
+
+          <article class="study-card">
+            <p class="study-tag">Attention cycles</p>
+            <h3>Ten minutes, with a turn every two.</h3>
+            <p>Students’ self-reported attention lapses cycle in short intervals, and lapses drop right after a question or a quick shift in activity.</p>
+            <p class="study-takeaway"><strong>Our move:</strong> a bounded 10-minute lesson with checks at pages 4 and 6, a physical turn at page 8, and a Lesson Clock that keeps every beat short.</p>
+            <p class="study-cite">Bunce, Flens &amp; Neiles (2010), <em>Journal of Chemical Education</em> 87, 1438–1443</p>
+          </article>
+
+          <article class="study-card study-paper-card">
+            <p class="study-tag">The medium</p>
+            <h3>Why paper — and why a zine?</h3>
+            <p>One sheet needs no account, signal, charger or second screen. Paper is also a participatory medium: zines have a long classroom tradition as low-cost, authored, pass-on texts.</p>
+            <p class="study-takeaway"><strong>Our move:</strong> a readable, ink-light sheet with a name line, room to write, and a back cover to re-test from. One copy per learner is the whole bill.</p>
+            <p class="study-cite">Zine tradition: Levy (2020); Scheper (2023)</p>
           </article>
         </div>
 
-        <p class="why-note"><strong>Built with AI help. Runs zero AI.</strong> We used an AI coding assistant to think, write, and test this site. Students meet paper — no model, no chatbox, no data trail.</p>
+        <div class="spine-wrap">
+          <div class="spine-head">
+            <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Inside every zine</p>
+            <h3 class="spine-title">The learning spine, panel by panel</h3>
+            <p class="spine-lede">Seven moves across eight panels. In class we run them as <strong>2 → 3 → 4 → 5 → 6 → 8 → 7</strong>: check the answers before teaching, so nobody rehearses a misconception.</p>
+          </div>
+          <ol class="spine">
+            <li class="spine-step">
+              <span class="spine-page">p2</span>
+              <h4>Think first</h4>
+              <p>Guess before you read.</p>
+              <span class="spine-src">Generation</span>
+            </li>
+            <li class="spine-step">
+              <span class="spine-page">p3</span>
+              <h4>Read</h4>
+              <p>One short chunk, fixed on the page.</p>
+              <span class="spine-src">No-scroll reading, 2026</span>
+            </li>
+            <li class="spine-step">
+              <span class="spine-page">p4</span>
+              <h4>Check 1</h4>
+              <p>Retrieve from memory, then rate your confidence.</p>
+              <span class="spine-src">Retrieval + hypercorrection</span>
+            </li>
+            <li class="spine-step">
+              <span class="spine-page">p5</span>
+              <h4>Read more</h4>
+              <p>A second short chunk resets the cycle.</p>
+              <span class="spine-src">Attention cycles, 2010</span>
+            </li>
+            <li class="spine-step">
+              <span class="spine-page">p6</span>
+              <h4>Check 2</h4>
+              <p>A second attempt across the whole idea.</p>
+              <span class="spine-src">Practice testing</span>
+            </li>
+            <li class="spine-step">
+              <span class="spine-page">p8</span>
+              <h4>Turn &amp; check</h4>
+              <p>Upside-down answers and a one-week re-test.</p>
+              <span class="spine-src">Feedback + spacing</span>
+            </li>
+            <li class="spine-step">
+              <span class="spine-page">p7</span>
+              <h4>Teach it back</h4>
+              <p>Explain it to someone — you knew you would.</p>
+              <span class="spine-src">Teaching expectancy, 2024</span>
+            </li>
+          </ol>
+        </div>
+
+        <p class="why-note"><strong>Built with AI help. Runs zero AI.</strong> We used an AI coding assistant to research, design, write and test this site. Learners meet paper — no model, no chatbox, no data trail. The full annotated evidence base is in <a href="https://github.com/thanamn/access-ed-hacks/blob/main/RESEARCH.md" rel="noopener">RESEARCH.md</a>.</p>
+
+        <details class="sources" id="sources">
+          <summary>Sources &amp; what we’re not claiming <span class="sources-hint">checked 20 Dec 2026</span></summary>
+          <ol class="source-list">
+            <li>Clinton-Lisell, V., &amp; Litzinger, C. (2026). Decoding digital reading: a network meta-analysis of comprehension across devices. <em>Education and Information Technologies, 31</em>, 1611–1643. <a href="https://doi.org/10.1007/s10639-025-13843-8" rel="noopener">doi</a></li>
+            <li>Agarwal, P. K., Nunes, L. D., &amp; Blunt, J. R. (2021). Retrieval practice consistently benefits student learning: a systematic review of applied research in schools and classrooms. <em>Educational Psychology Review, 33</em>, 1409–1453. <a href="https://doi.org/10.1007/s10648-021-09595-9" rel="noopener">doi</a></li>
+            <li>Kobayashi, K. (2024). Interactive learning effects of preparing to teach and teaching: a meta-analytic approach. <em>Educational Psychology Review, 36</em>, 26. <a href="https://doi.org/10.1007/s10648-024-09871-4" rel="noopener">doi</a></li>
+            <li>Butterfield, B., &amp; Metcalfe, J. (2006). The correction of errors committed with high confidence. <em>Metacognition and Learning, 1</em>, 69–84. <a href="https://doi.org/10.1007/s11409-006-6894-z" rel="noopener">doi</a></li>
+            <li>Bunce, D. M., Flens, E. A., &amp; Neiles, K. Y. (2010). How long can students pay attention in class? A study of student attention decline using clickers. <em>Journal of Chemical Education, 87</em>(12), 1438–1443. <a href="https://doi.org/10.1021/ed100409p" rel="noopener">doi</a></li>
+            <li>Adesope, O. O., Trevisan, D. A., &amp; Sundararajan, N. (2017). Rethinking the use of tests: a meta-analysis of practice testing. <em>Review of Educational Research, 87</em>(3), 659–701. <a href="https://doi.org/10.3102/0034654316689306" rel="noopener">doi</a></li>
+            <li>Karpicke, J. D., Butler, A. C., &amp; Roediger, H. L. (2009). Metacognitive strategies in student learning: do students practise retrieval when they study on their own? <em>Memory, 17</em>(4), 471–479. <a href="https://doi.org/10.1080/09658210802647009" rel="noopener">doi</a></li>
+            <li>Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., &amp; Willingham, D. T. (2013). Improving students’ learning with effective learning techniques. <em>Psychological Science in the Public Interest, 14</em>(1), 4–58. <a href="https://doi.org/10.1177/1529100612453266" rel="noopener">doi</a></li>
+            <li>Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., &amp; Rohrer, D. (2006). Distributed practice in verbal recall tasks: a review and quantitative synthesis. <em>Psychological Bulletin, 132</em>(3), 354–380. <a href="https://doi.org/10.1037/0033-2909.132.3.354" rel="noopener">doi</a></li>
+            <li>Delgado, P., Vargas, C., Ackerman, R., &amp; Salmerón, L. (2018). Don’t throw away your printed books: a meta-analysis on the effects of reading media on reading comprehension. <em>Educational Research Review, 25</em>, 23–38. <a href="https://doi.org/10.1016/j.edurev.2018.09.003" rel="noopener">doi</a></li>
+            <li>Levy, R. (2020). <em>Zines in the classroom: a phenomenographic study of teachers’ experiences</em> [Doctoral dissertation, Florida International University]. <a href="https://digitalcommons.fiu.edu/etd/4485" rel="noopener">fiu.edu</a></li>
+            <li>Scheper, E. (2023). Critical zine-making in the classroom. <em>Radical Teacher, 126</em>. <a href="https://radicalteacher.library.pitt.edu/ojs/radicalteacher/article/view/963" rel="noopener">pitt.edu</a></li>
+          </ol>
+          <p class="sources-note"><strong>What we’re not claiming:</strong> these findings inform the design; PaperBack itself has not yet been evaluated in a classroom, and we make no claims that using it raises test scores. The reading-media evidence is mixed when scrolling isn’t a factor — which is exactly why we built for fixed pages.</p>
+        </details>
       </div>
     </section>
 
@@ -360,21 +590,24 @@
           <article class="limit-card">
             <h3><span class="limit-dot limit-dot-ink" aria-hidden="true"></span>What we tested</h3>
             <ul class="check-list">
-              <li>Maker and tab controls work keyboard-only; visible focus everywhere.</li>
+              <li>Maker, tabs, lesson checkup and Lesson Clock work keyboard-only; focus is always visible.</li>
               <li>A4 and Letter print to exactly one sheet at 100% in Chromium’s print-to-PDF.</li>
               <li>Text auto-fits each panel down to 8 pt; if a page still overflows, the badge names it (e.g. “Page 3 too full — trim a little”).</li>
-              <li>Phone viewport (360 px) and a 640 px window (roughly 200% zoom on a laptop) keep the maker usable without sideways scrolling.</li>
+              <li>Lesson checkup and Lesson Clock are covered by the repeatable browser tests: readability, chunk balance, check coverage, and timer states.</li>
+              <li>Phone viewport (360 px) and a 640 px window (roughly 200% zoom on a laptop) keep the page usable without sideways scrolling.</li>
               <li>After first load the maker runs offline; no network requests for zine content.</li>
+              <li>Research citations were checked against publisher records on 20 Dec 2026.</li>
             </ul>
           </article>
           <article class="limit-card">
             <h3><span class="limit-dot limit-dot-orange" aria-hidden="true"></span>What it doesn’t do</h3>
             <ul class="plain-list">
-              <li><strong>Paper is not screen-reader-first.</strong> The maker is accessible, and the reading-order tab keeps the text digital; a blind learner still needs a person or a different format.</li>
+              <li><strong>Research-informed, not research-proven.</strong> The cited findings shape the design; PaperBack itself has not been tested in a classroom, and we make no learning-gain claims.</li>
+              <li><strong>The checkup is a copy editor, not a judge.</strong> Word counts, Flesch–Kincaid, chunk balance and answer matching are heuristics (and English-tuned); they can misread good lessons and never block printing.</li>
               <li><strong>Draft checks are simple rules, not comprehension coaching.</strong> They pick a key word for a fill-in-the-blank; edit them before printing.</li>
-              <li><strong>Micro-lessons only.</strong> One sheet comfortably holds roughly 80–160 words. It is not a chapter or a worksheet packet.</li>
-              <li><strong>No images.</strong> That keeps ink low and avoids broken alt text — learners can draw in the margins.</li>
-              <li><strong>Not yet tested with a class.</strong> Next step: a three-learner teach-back trial and a teacher review before claiming learning gains.</li>
+              <li><strong>Paper is not screen-reader-first.</strong> The maker is accessible, and the reading-order tab keeps the text digital; a blind learner still needs a person or a different format.</li>
+              <li><strong>Micro-lessons only, and no images.</strong> One sheet comfortably holds roughly 80–160 words; that keeps ink low and leaves margins for learners to draw in.</li>
+              <li><strong>Not yet physically folded or tested with a class.</strong> PDF geometry and page count are verified; a human should print and fold one sheet, then run a small teach-back trial before claiming learning gains.</li>
             </ul>
           </article>
         </div>
@@ -391,8 +624,8 @@
         <p>One sheet. Eight pages. Zero Wi-Fi.</p>
       </div>
       <div class="footer-meta">
-        <p>Made for <a href="https://accessed-hacks.devpost.com/" rel="noopener">AccessED Hacks</a> 2026 · <a href="https://github.com/thanamn/access-ed-hacks" rel="noopener">Source &amp; credits</a> · <a href="demo/paperback-walkthrough.mp4">Watch the 1:48 walkthrough</a></p>
-        <p class="footer-small">Code MIT · sample lesson CC BY 4.0 · fonts SIL OFL (Atkinson Hyperlegible Next, Instrument Serif, DM Mono) · no cookies, no analytics. Built for AccessED Hacks 2026.</p>
+        <p>Made for <a href="https://accessed-hacks.devpost.com/" rel="noopener">AccessED Hacks</a> 2026 &amp; <a href="https://devwoc.devpost.com/" rel="noopener">Dev Winter of Creativity</a> 2026 · <a href="https://github.com/thanamn/access-ed-hacks" rel="noopener">Source &amp; credits</a> · <a href="demo/paperback-walkthrough.mp4">Watch the 2:11 walkthrough</a></p>
+        <p class="footer-small">Code MIT · sample lesson CC BY 4.0 · fonts SIL OFL (Atkinson Hyperlegible Next, Instrument Serif, DM Mono) · no cookies, no analytics. Built 20 Dec 2026 for both events.</p>
       </div>
     </div>
   </footer>
@@ -406,5 +639,6 @@
   </noscript>
 
   <script src="app.js" defer></script>
+  <script src="clock.js" defer></script>
 </body>
 </html>

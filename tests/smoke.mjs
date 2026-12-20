@@ -118,6 +118,45 @@ await step('sample lesson fits on one sheet, is in the sweet spot, and textarea 
   assert.ok(sample.startsWith(SAMPLE_TEXT_START));
 });
 
+await step('checkup: the default sample scores cleanly with real metrics and notes', async () => {
+  assert.equal(await page.locator('#checkup-verdict').textContent(), 'Looks ready to print.');
+  assert.ok(await page.locator('#checkup-verdict').evaluate((el) => el.classList.contains('is-good')));
+  assert.equal(await page.locator('#check-words').textContent(), '96');
+  assert.match(await page.locator('#check-pace-unit').textContent(), /≈ 40 sec read/);
+  assert.match(await page.locator('#check-pace-note').textContent(), /sweet spot \(80–160 words\)/);
+  assert.match(await page.locator('#check-grade').textContent(), /^Grade \d\.\d$/);
+  assert.equal(await page.locator('#check-grade-label').textContent(), 'plain language');
+  assert.equal(await page.locator('#check-balance-value').textContent(), '48 / 48');
+  assert.match(await page.locator('#check-balance-note').textContent(), /about even/);
+  assert.equal(await page.locator('#check-coverage-value').textContent(), '2 / 2');
+  assert.match(await page.locator('#check-coverage-note').textContent(), /Custom questions aren’t auto-checked/);
+  assert.equal(await page.locator('#check-tips .tip-item').count(), 1);
+  assert.match(await page.locator('#check-tips').innerText(), /No notes — this lesson is ready to print\./);
+  for (const id of ['check-pace', 'check-readability', 'check-balance', 'check-coverage']) {
+    assert.ok(await page.locator('#' + id).evaluate((el) => el.classList.contains('is-good')), id + ' should be is-good');
+  }
+});
+
+await step('zine cues: teaching expectancy, confidence checks, hypercorrection and spacing are printed', async () => {
+  const t = await page.evaluate(() => {
+    const get = (n) => document.querySelector(`#print-sheet .zpage[data-page="${n}"]`).textContent.replace(/\s+/g, ' ').trim();
+    return { p2: get(2), p4: get(4), p6: get(6), p8: get(8) };
+  });
+  assert.match(t.p2, /Your job/i);
+  assert.match(t.p2, /teach it to someone on page 7/i);
+  assert.match(t.p4, /How sure\?/i);
+  assert.match(t.p4, /Not yet\s*Almost\s*Got it/i);
+  assert.match(t.p6, /How sure\?/i);
+  assert.match(t.p8, /Missed one you felt sure about\?/i);
+  assert.match(t.p8, /One week from now/i);
+  assert.match(t.p8, /Checks 1 & 2 again/i);
+  assert.equal(await page.locator('#print-sheet .p-mission').count(), 1);
+  assert.equal(await page.locator('#print-sheet .p-sure').count(), 2);
+  assert.equal(await page.locator('#print-sheet .p-pill').count(), 6);
+  // the added cues did not break the one-sheet fit
+  assert.equal(await page.locator('#fit-status').textContent(), 'Fits on one sheet');
+});
+
 await step('editing title, promise and credit updates cover in preview and reader', async () => {
   await page.fill('#in-title', 'Photosynthesis in One Leaf');
   await page.fill('#in-promise', 'explain how a leaf makes food from light');
@@ -193,6 +232,69 @@ await step('an over-long lesson names the overloaded page, then sample recovers'
   assert.ok((await page.inputValue('#in-text')).startsWith(SAMPLE_TEXT_START));
 });
 
+await step('ready-made lessons: all three chips load, fit one sheet, and track the active lesson', async () => {
+  assert.equal(await page.locator('.sample-chip').count(), 3);
+  assert.equal(await page.locator('.sample-chip[data-sample="share"]').getAttribute('aria-pressed'), 'true');
+  await page.locator('.sample-chip[data-sample="water"]').click();
+  await page.waitForTimeout(260);
+  assert.equal(await page.inputValue('#in-title'), 'The Water Cycle');
+  assert.equal(await page.locator('.sample-chip[data-sample="water"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('.sample-chip[data-sample="share"]').getAttribute('aria-pressed'), 'false');
+  assert.equal(await page.locator('#fit-status').textContent(), 'Fits on one sheet');
+  assert.equal(await page.locator('#checkup-verdict').textContent(), 'Looks ready to print.');
+  assert.equal(await page.locator('#check-words').textContent(), '92');
+  assert.match(await page.locator('#check-coverage-note').textContent(), /cloze answer was found in its reading/i);
+  assert.match(await page.locator('#print-sheet .zpage[data-page="1"]').textContent(), /The Water Cycle/);
+  await page.locator('.sample-chip[data-sample="growth"]').click();
+  await page.waitForTimeout(260);
+  assert.equal(await page.inputValue('#in-title'), 'Fixed or Growth Mindset');
+  assert.equal(await page.locator('#fit-status').textContent(), 'Fits on one sheet');
+  assert.equal(await page.locator('.sample-chip[data-sample="growth"]').getAttribute('aria-pressed'), 'true');
+  assert.match(await page.locator('#print-sheet .zpage[data-page="1"]').textContent(), /Fixed or Growth Mindset/);
+  await page.click('#btn-blank');
+  await page.waitForTimeout(200);
+  assert.equal(await page.locator('.sample-chip[aria-pressed="true"]').count(), 0);
+  await page.click('#btn-sample');
+  await page.waitForTimeout(260);
+  assert.equal(await page.inputValue('#in-title'), 'Check Before You Share');
+  assert.equal(await page.locator('.sample-chip[data-sample="share"]').getAttribute('aria-pressed'), 'true');
+});
+
+await step('checkup: dense, lopsided text and missing answers produce warnings and specific notes', async () => {
+  const dense = 'Notwithstanding the multifaceted interconnectedness of contemporary socioeconomic infrastructures and the accumulating empirical evidence from longitudinal investigations, comprehensive institutional transformations are fundamentally indispensable for sustainable developmental outcomes.';
+  await page.fill('#in-text', dense);
+  await page.fill('#in-a2', '');
+  await page.waitForTimeout(300);
+  assert.ok(await page.locator('#checkup-verdict').evaluate((el) => el.classList.contains('is-warn')));
+  assert.match(await page.locator('#checkup-verdict').textContent(), /^1 fix before you print\.$/);
+  assert.equal(await page.locator('#check-coverage-value').textContent(), '1 / 2');
+  assert.equal(await page.locator('#check-words').textContent(), '26');
+  assert.match(await page.locator('#check-grade').textContent(), /^Grade (16\+|\d+\.\d)$/);
+  assert.ok(await page.locator('#check-readability').evaluate((el) => el.classList.contains('is-tip')));
+  assert.ok(await page.locator('#check-balance').evaluate((el) => el.classList.contains('is-tip')));
+  const tips = await page.locator('#check-tips').innerText();
+  assert.match(tips, /Check 2 needs an answer/);
+  assert.match(tips, /Room to say more: 26 words/);
+  assert.match(tips, /Reading level is (about Grade|above Grade 16)/);
+  assert.match(tips, /The longest sentence has 26 words/);
+  assert.match(tips, /Only one reading chunk/);
+});
+
+await step('checkup: a cloze answer missing from the reading chunk is flagged, then samples reset clean', async () => {
+  await page.locator('.sample-chip[data-sample="water"]').click();
+  await page.waitForTimeout(260);
+  await page.fill('#in-a1', 'steam');
+  await page.waitForTimeout(260);
+  assert.equal(await page.locator('#check-coverage-value').textContent(), '2 / 2');
+  assert.match(await page.locator('#check-coverage-note').textContent(), /isn’t in the text/);
+  assert.match(await page.locator('#check-tips').innerText(), /answer to Check 1 .*isn’t in Read word-for-word/);
+  assert.ok(await page.locator('#checkup-verdict').evaluate((el) => el.classList.contains('is-warn')));
+  await page.locator('.sample-chip[data-sample="share"]').click();
+  await page.waitForTimeout(260);
+  assert.equal(await page.locator('#checkup-verdict').textContent(), 'Looks ready to print.');
+  assert.equal(await page.locator('#check-grade').textContent(), 'Grade 2.8');
+});
+
 /* ---------- tabs, size, guides ---------- */
 
 await step('tabs switch by click and arrow keys with correct ARIA state', async () => {
@@ -238,6 +340,79 @@ await step('print guides toggle hides and restores guides in preview and print s
 await step('desktop page has no horizontal overflow', async () => {
   const dims = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth }));
   assert.ok(dims.sw <= dims.iw, JSON.stringify(dims));
+});
+
+await step('lesson clock: six beats start at 10:00, tick, pause, step, finish and reset', async () => {
+  const time = () => page.locator('#clock-time').textContent();
+  const stepInfo = () => page.evaluate(() => Array.from(document.querySelectorAll('#run-steps .run-step')).map((li) => ({
+    cur: li.classList.contains('is-current'),
+    done: li.classList.contains('is-done'),
+    aria: li.getAttribute('aria-current')
+  })));
+  await page.locator('#run').scrollIntoViewIfNeeded();
+  assert.equal(await page.locator('#run-steps .run-step').count(), 6);
+  assert.equal(await time(), '01:30');
+  assert.equal(await page.locator('#clock-total').textContent(), '10:00');
+  assert.equal(await page.locator('#clock-phase').textContent(), 'Beat 1 of 6 · Think first');
+  assert.equal(await page.locator('#clock-remaining').textContent(), '10:00 left in the lesson');
+  assert.equal(await page.locator('#clock-page').textContent(), 'Page 2');
+  assert.equal(await page.locator('#clock-toggle').textContent(), 'Start 10-minute run');
+  assert.equal(await page.locator('#clock-upnext').textContent(), 'Up next: Read · 02:00 · Page 3');
+  let st = await stepInfo();
+  assert.ok(st[0].cur && st[0].aria === 'step' && !st[1].cur && st.every((s) => !s.done));
+
+  // start and tick
+  await page.click('#clock-toggle');
+  assert.equal(await page.locator('#clock-toggle').textContent(), 'Pause');
+  await page.waitForTimeout(1350);
+  const ticked = await time();
+  assert.ok(['01:29', '01:28'].includes(ticked), 'timer should tick: ' + ticked);
+  assert.match(await page.locator('#clock-remaining').textContent(), /^09:5[89] left in the lesson$/);
+  assert.match(await page.locator('#clock-live').textContent(), /Timer running\. Beat 1: Think first/);
+
+  // pause holds the display
+  await page.click('#clock-toggle');
+  assert.equal(await page.locator('#clock-toggle').textContent(), 'Resume');
+  const held = await time();
+  await page.waitForTimeout(700);
+  assert.equal(await time(), held);
+
+  // next while paused
+  await page.click('#clock-next');
+  assert.equal(await page.locator('#clock-phase').textContent(), 'Beat 2 of 6 · Read');
+  assert.equal(await time(), '02:00');
+  assert.equal(await page.locator('#clock-remaining').textContent(), '08:30 left in the lesson');
+  assert.equal(await page.locator('#clock-page').textContent(), 'Page 3');
+  assert.equal(await page.locator('#clock-upnext').textContent(), 'Up next: Check 1 · 01:30 · Page 4');
+  st = await stepInfo();
+  assert.ok(!st[0].cur && st[0].done && !st[0].aria && st[1].cur && st[1].aria === 'step');
+
+  // resume, pause again, then step deterministically through the remaining beats
+  await page.click('#clock-toggle');
+  assert.equal(await page.locator('#clock-toggle').textContent(), 'Pause');
+  await page.click('#clock-toggle');
+  for (let i = 0; i < 4; i++) await page.click('#clock-next');
+  assert.equal(await page.locator('#clock-phase').textContent(), 'Beat 6 of 6 · Teach it back');
+  assert.equal(await time(), '01:30');
+  assert.equal(await page.locator('#clock-page').textContent(), 'Page 7');
+  await page.click('#clock-next');
+  assert.equal(await time(), '00:00');
+  assert.equal(await page.locator('#clock-remaining').textContent(), '00:00 left in the lesson');
+  assert.match(await page.locator('#clock-phase').textContent(), /Lesson complete/);
+  assert.equal(await page.locator('#clock-toggle').textContent(), 'Run it again');
+  assert.equal(await page.locator('#clock-next').isDisabled(), true);
+  assert.ok(await page.locator('#clock-card').evaluate((el) => el.classList.contains('is-done')));
+  st = await stepInfo();
+  assert.ok(st.every((s) => s.done && !s.cur && !s.aria));
+
+  // reset returns to the start
+  await page.click('#clock-reset');
+  assert.equal(await time(), '01:30');
+  assert.equal(await page.locator('#clock-phase').textContent(), 'Beat 1 of 6 · Think first');
+  assert.equal(await page.locator('#clock-remaining').textContent(), '10:00 left in the lesson');
+  assert.equal(await page.locator('#clock-toggle').textContent(), 'Start 10-minute run');
+  assert.equal(await page.locator('#clock-next').isDisabled(), false);
+  assert.ok(!(await page.locator('#clock-card').evaluate((el) => el.classList.contains('is-done'))));
 });
 
 /* ---------- axe-core accessibility ---------- */
@@ -342,8 +517,8 @@ const offlineCtx = await browser.newContext({ viewport: { width: 1280, height: 9
       const reqs = await cache.keys();
       return { names, urls: reqs.map((r) => new URL(r.url).pathname) };
     });
-    assert.ok(keys.names.includes('paperback-v3'), JSON.stringify(keys.names));
-    for (const need of ['/index.html', '/styles.css', '/app.js', '/assets/paperback-sample.pdf', '/assets/fonts/instrument-serif-latin.woff2']) {
+    assert.ok(keys.names.includes('paperback-v4'), JSON.stringify(keys.names));
+    for (const need of ['/index.html', '/styles.css', '/app.js', '/clock.js', '/assets/paperback-sample.pdf', '/assets/fonts/instrument-serif-latin.woff2']) {
       assert.ok(keys.urls.some((u) => u.endsWith(need)), `cache missing ${need}: ${keys.urls.join(', ')}`);
     }
   });
@@ -387,7 +562,7 @@ const mobileCtx = await browser.newContext({ viewport: { width: 360, height: 780
   await step('360 px viewport has no horizontal overflow and controls are on-screen', async () => {
     const dims = await mp.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth }));
     assert.ok(dims.sw <= dims.iw, JSON.stringify(dims));
-    for (const id of ['in-title', 'in-text', 'btn-print', 'tab-sheet', 'tab-reader', 'size-a4']) {
+    for (const id of ['in-title', 'in-text', 'btn-print', 'tab-sheet', 'tab-reader', 'size-a4', 'checkup-verdict', 'clock-toggle', 'clock-next', 'clock-reset']) {
       const box = await mp.locator('#' + id).boundingBox();
       assert.ok(box && box.x >= 0 && box.x + box.width <= 360.5, `${id} outside viewport: ${JSON.stringify(box)}`);
     }

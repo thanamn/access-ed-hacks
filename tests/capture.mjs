@@ -18,7 +18,7 @@ async function ready(page) {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(350);
 }
 
 /* Desktop */
@@ -28,19 +28,24 @@ const desktop = await browser.newContext({ viewport: { width: 1440, height: 1000
   await ready(page);
   await page.screenshot({ path: path.join(out, '01-hero-1440.png') });
 
-  // Section shots: unpin the header so it doesn't get stitched into element captures.
-  await page.addStyleTag({ content: '.site-header{position:static !important}' });
-  await page.locator('#maker').scrollIntoViewIfNeeded();
+  // Section shots: unpin the header and preview so element captures are not offset by sticky positioning.
+  await page.addStyleTag({ content: '.site-header{position:static !important} .preview{position:static !important}' });
+  await page.locator('.maker-grid').scrollIntoViewIfNeeded();
   await page.waitForTimeout(250);
-  await page.locator('#maker').screenshot({ path: path.join(out, '02-maker.png') });
+  await page.locator('.maker-grid').screenshot({ path: path.join(out, '02-maker.png') });
+  await page.locator('#checkup').screenshot({ path: path.join(out, '03-checkup.png') });
 
   await page.locator('#tab-reader').click();
   await page.waitForTimeout(300);
-  await page.locator('.preview').screenshot({ path: path.join(out, '03-read-pages-1-8.png') });
+  await page.locator('.preview').screenshot({ path: path.join(out, '04-read-pages-1-8.png') });
+  await page.locator('#tab-sheet').click();
 
-  await page.locator('#fold').screenshot({ path: path.join(out, '05-fold-guide.png') });
-  await page.locator('#why').screenshot({ path: path.join(out, '06-why-paper.png') });
-  await page.locator('#limits').screenshot({ path: path.join(out, '07-limits.png') });
+  await page.locator('#run').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(250);
+  await page.locator('#run').screenshot({ path: path.join(out, '06-lesson-clock.png') });
+  await page.locator('#fold').screenshot({ path: path.join(out, '07-fold-guide.png') });
+  await page.locator('#why').screenshot({ path: path.join(out, '08-evidence.png') });
+  await page.locator('#limits').screenshot({ path: path.join(out, '09-limits.png') });
 }
 
 /* Print media sheet (A4 landscape, exactly what the printer gets) */
@@ -50,7 +55,7 @@ const desktop = await browser.newContext({ viewport: { width: 1440, height: 1000
   await page.setViewportSize({ width: 1122, height: 794 });
   await page.emulateMedia({ media: 'print' });
   await page.waitForTimeout(350);
-  await page.screenshot({ path: path.join(out, '04-print-sheet-a4.png') });
+  await page.screenshot({ path: path.join(out, '05-print-sheet-a4.png') });
   await page.close();
 }
 await desktop.close();
@@ -60,8 +65,7 @@ const mobile = await browser.newContext({ viewport: { width: 390, height: 844 },
 {
   const page = await mobile.newPage();
   await ready(page);
-  await page.screenshot({ path: path.join(out, '08-mobile-hero-390.png') });
-  await page.locator('#maker').screenshot({ path: path.join(out, '09-mobile-maker-390.png') });
+  await page.screenshot({ path: path.join(out, '10-mobile-hero-390.png') });
 }
 await mobile.close();
 
