@@ -39,10 +39,19 @@ text was copied.
 
 | Tool | Version | License | Purpose |
 |---|---|---|---|
-| Playwright + bundled test browser | 1.66.1 | Apache-2.0 | end-to-end tests, screenshot capture, PDF generation |
+| Playwright + bundled test browser | 1.66.1 | Apache-2.0 | end-to-end tests, screenshot capture, PDF generation, walkthrough screen recording (`recordVideo`) |
+| FFmpeg (system install + Playwright's bundled encoder) | current | LGPL/GPL (system build) | H.264 encode of the silent captioned walkthrough (`demo/paperback-walkthrough.mp4`) |
 | Google Chrome (the tester's installed browser) | current | proprietary | test runtime (`channel: 'chrome'`) |
 | axe-core | 4.14.1 | MPL-2.0 | automated accessibility checks in tests |
 | Python `http.server` + `pypdf` | 3.12 | PSF / BSD-3-Clause | local static server; PDF page-count spot checks during development |
 
 These are dev-only dependencies. The deployed site is plain static files with zero runtime
 dependencies and zero third-party requests.
+
+## Walkthrough video
+
+The 1 min 47 s walkthrough in `demo/` is a screen recording of the real local app, captured with
+Playwright and encoded with FFmpeg. All narration is original text shown as on-screen captions
+(transcript in `demo/transcript.md`). The caption strip, cursor highlight, printed-sheet frame
+and end card are presentation overlays created for the recording. No stock footage, music, or
+third-party media is used.

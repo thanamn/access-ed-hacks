@@ -8,7 +8,8 @@
     "test": "node tests/run-smoke.mjs",
     "smoke": "node tests/smoke.mjs",
     "capture": "node tests/capture.mjs",
-    "assets": "node tests/build-assets.mjs"
+    "assets": "node tests/build-assets.mjs",
+    "record": "node tests/record-demo.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",
